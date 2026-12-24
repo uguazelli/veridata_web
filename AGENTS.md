@@ -19,7 +19,7 @@ This file documents the current repository state, architecture, conventions, and
 ### Build, Lint & Dev Commands
 
 - **Build command:** None (static files are deployed directly from root).
-  - *Manual cache-busting:* Active commercial pages load `../assets/css/sales.css?v=002a`. Whenever `assets/css/sales.css` is modified, update the `?v=` query parameter across all 30 referencing HTML files (10 per locale, including `leadership.html`).
+  - *Manual cache-busting:* Active commercial pages load `../assets/css/sales.css?v=003a`. Whenever `assets/css/sales.css` is modified, update the `?v=` query parameter across all 30 referencing HTML files (10 per locale, including `leadership.html`).
 - **Local dev preview:** Must be served over HTTP (not `file://`) because `assets/js/main.js` fetches `components/header.html` and `components/footer.html` dynamically:
   - Static HTTP server: `python3 -m http.server 8000` (preview at `http://localhost:8000/en/`).
   - Cloudflare Pages local emulation (to test `_redirects` and `POST /contact`): `npx wrangler pages dev .` (requires Wrangler if installed).
@@ -83,10 +83,12 @@ This file documents the current repository state, architecture, conventions, and
 | Text (Light Surfaces) | `--text` / `--text-muted` / `--text-dim` | `#13222E` / `#4A5B68` / `#647684` |
 | Rules | `--rule` / `--rule-strong` | `#DCE3E9` / `#BCC8D3` |
 | Teal (system, links, active nav) | `--accent` / `--accent-live` | `#0F5E5C` / `#38A39D` |
-| Terracotta (primary CTA only) | `--cta` / `--cta-strong` | `#C44D20` / `#A33D16` |
+| Emerald CTA on light surfaces | `--cta` / `--cta-strong` | `#0D6E66` / `#09544E` |
+| Emerald CTA on ink | `--cta-on-ink` / `--cta-on-ink-hover` | `#11847B` / `#159A8F` |
+| Controls / buttons and inputs / cards / frames / pills | `--radius-sm` / `--radius-md` / `--radius-lg` / `--radius-xl` / `--radius-pill` | 8px / 11px / 16px / 20px / 999px |
 | Rare focus/data blue | `--blue` | `#1A56B5` |
 
-> **Note on design skill alignment:** `.agents/skills/veridata-design-system/SKILL.md` establishes the "Sturdy & Clear" rules (teal = system, terracotta = action only, ink dark bands for authority, thin rules over shadows, Public Sans 700 headlines, square-ish geometry, no SaaS gradients). Spec 002 shifted the live website palette to **Crisp Architectural Light & Deep Naval Ink** (`#F6F8FA` / `#FFFFFF` / `#0A1822`) with `IBM Plex Mono` for technical labels and indices. Always match the live CSS tokens in `styles.css` and `sales.css` when updating website pages.
+> **Note on design skill alignment:** `.agents/skills/veridata-design-system/SKILL.md` establishes the "Sturdy & Clear" rules (teal = system, emerald = action, ink dark bands for authority, thin rules over shadows, Public Sans 700 headlines, rounded geometry, no SaaS gradients). Spec 002 shifted the live website palette to **Crisp Architectural Light & Deep Naval Ink** (`#F6F8FA` / `#FFFFFF` / `#0A1822`) with `IBM Plex Mono` for technical labels and indices. Always match the live CSS tokens in `styles.css` and `sales.css` when updating website pages.
 
 ### JavaScript Modules & Shared Components
 
@@ -142,7 +144,7 @@ This file documents the current repository state, architecture, conventions, and
 | `healthcare-integration.html` | `/en/healthcare-integration` | `Healthcare systems integration` (Secondary industry page) | `styles.css` + `sales.css` | Title + meta description + OG/Twitter |
 | `case-studies.html` | `/en/case-studies` | `Work we’ve delivered` (3 expandable Mermaid cases) | `styles.css` + `case-studies.css` + `sales.css` | Title + meta description + OG/Twitter |
 | `how-we-work.html` | `/en/how-we-work` | `How we work` (3-step delivery overview) | `styles.css` + `sales.css` | Title + meta description + OG/Twitter |
-| `leadership.html` | `/en/leadership` | `Ugo Guazelli` (Founder bio, timeline, certifications; credential cards: `15+`, `MuleSoft`, `AWS`, `API-Led`) | `styles.css` + `sales.css?v=002a` | `Organization` + `Person` + `WebPage` JSON-LD + OG/Twitter |
+| `leadership.html` | `/en/leadership` | `Ugo Guazelli` (Founder bio, timeline, certifications; credential cards: `15+`, `MuleSoft`, `AWS`, `API-Led`) | `styles.css` + `sales.css?v=003a` | `Organization` + `Person` + `WebPage` JSON-LD + OG/Twitter |
 | `contact.html` | `/en/contact` | `Discuss your project` (Form + Calendly + email + WhatsApp) | `styles.css` + `sales.css` | Title + meta description + OG/Twitter |
 | `pricing.html` | `/en/pricing` (301 → `/en/how-we-work`) | Redirect stub (`noindex,follow`) | None | Meta refresh redirect |
 | `privacy.html` | `/en/privacy` | `PRIVACY POLICY AND DATA TERMS OF USE` | `styles.css` (legacy layout) | Title + meta description only |
@@ -173,7 +175,7 @@ This file documents the current repository state, architecture, conventions, and
 
 - **Copywriting voice:** Grounded, direct, senior engineering tone. Name specific systems, architecture boundaries, failure modes, controls, and ownership. Avoid hype words ("revolutionary", "10x", "supercharge", "game-changing", "seamless magic", generic SaaS fluff).
 - **Brand naming:** Standardize on `Veridata Pro` in visible copy, metadata, and JSON-LD (clean up legacy `VeriData` / `Veridata` occurrences inside files you edit).
-- **Visual discipline:** Preserve the Crisp Architectural Light & Deep Naval Ink design system (`styles.css` + `sales.css?v=002a`). One terracotta CTA button per section/view (`#C44D20` / `#A33D16`); precision teal (`#0F5E5C` / `#38A39D`) for system accents, links, and active indicators; deep naval ink bands (`#0A1822` / `#102331`) for hero, closing authority, and footer; thin rules over heavy shadows; `Public Sans` + `IBM Plex Mono` only.
+- **Visual discipline:** Preserve the Crisp Architectural Light & Deep Naval Ink design system (`styles.css` + `sales.css?v=003a`). One emerald CTA button per section/view (`#0D6E66` / `#09544E`); precision teal (`#0F5E5C` / `#38A39D`) for system accents, links, and active indicators; deep naval ink bands (`#0A1822` / `#102331`) for hero, closing authority, and footer; thin rules over heavy shadows; `Public Sans` + `IBM Plex Mono` only.
 - **Localization sync (EN / PT / ES):**
   - `en/` is the source of truth. Every copy, layout, metadata, route, or schema change must be mirrored in `pt/` (`lang="pt-BR"`) and `es/` (`lang="es"`) in the same session/PR.
   - Whenever `components/header.html` or `components/footer.html` text changes, update `translations.pt` and `translations.es` in `assets/js/main.js`.
