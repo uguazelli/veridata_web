@@ -28,9 +28,9 @@
     <meta name="twitter:image" content="https://veridatapro.com/assets/images/og-veridata-pro.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;700&amp;display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;family=Public+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
     <link rel="stylesheet" href="../assets/css/styles.css">
-    <link rel="stylesheet" href="../assets/css/sales.css?v=7fc5617">
+    <link rel="stylesheet" href="../assets/css/sales.css?v=002a">
     <link rel="icon" href="../assets/images/favicon.ico">
     <script type="application/ld+json">
     {
@@ -66,33 +66,80 @@
     <main class="sales-main">
         <section class="sales-intro">
             <div class="sales-wrap">
-                <h1>Arquitectura de Integración Odoo</h1>
+                <div>
+                    <p class="sales-eyebrow">INTEGRACIÓN ESPECIALIZADA DE ERP</p>
+                    <h1>Arquitectura de Integración Odoo</h1>
+                </div>
                 <p class="sales-lede">Para empresas que ya operan con Odoo y necesitan integraciones confiables de e-commerce, logística y finanzas, construidas como una capa de integración limpia sin personalizaciones frágiles en el núcleo de Odoo.</p>
-                <div class="sales-actions"><a class="btn-primary" href="contact.html?topic=integration">Hablemos de una integración Odoo</a><a class="sales-link" href="integrations.html">Integración Empresarial y Automatización</a></div>
+                <div class="sales-actions">
+                    <a class="btn-primary" href="contact.html?topic=integration">Hablemos de una integración Odoo</a>
+                    <a class="sales-link" href="integrations.html">Integración Empresarial y Automatización</a>
+                </div>
             </div>
         </section>
+
         <section class="sales-section">
             <div class="sales-wrap">
+                <p class="sales-eyebrow">TOPOLOGÍA DE REFERENCIA</p>
+                <h2>Capa Externa de API y Eventos vs. Core de Odoo Limpio</h2>
+                <div class="blueprint-panel" data-reveal>
+                    <div class="blueprint-head">
+                        <span class="sales-eyebrow">AISLAMIENTO DE INTEGRACIONES</span>
+                        <span class="stack-chip">ACTUALIZACIONES SEGURAS</span>
+                    </div>
+                    <div class="blueprint-flow">
+                        <div class="blueprint-node">
+                            <span>CANALES EXTERNOS</span>
+                            <strong>E-commerce, 3PL y Finanzas</strong>
+                            <p>Tiendas virtuales, portales B2B, operadores logísticos y pasarelas de pago</p>
+                        </div>
+                        <span class="blueprint-arrow" aria-hidden="true">→</span>
+                        <div class="blueprint-node is-accent">
+                            <span>CAPA EXTERNA DE API Y EVENTOS</span>
+                            <strong>Orquestación y Colas</strong>
+                            <p>Ingesta idempotente, reintentos, colas de excepciones y monitoreo</p>
+                        </div>
+                        <span class="blueprint-arrow" aria-hidden="true">→</span>
+                        <div class="blueprint-node">
+                            <span>CORE DE ODOO LIMPIO</span>
+                            <strong>ERP Odoo Estándar</strong>
+                            <p>Sin scripts punto a punto incrustados ni módulos frágiles que rompan actualizaciones</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="sales-section sales-soft">
+            <div class="sales-wrap">
+                <p class="sales-eyebrow">DOMINIOS DE INTEGRACIÓN</p>
                 <h2>Dónde integramos Odoo</h2>
-                <div class="sales-rows">
-                    <article class="sales-row">
+                <div class="engagement-grid">
+                    <article class="engagement-card" data-reveal>
+                        <span class="engagement-meta">01 · COMERCIO</span>
                         <h3>E-commerce y flujos de pedidos</h3>
-                        <div><p>Conecta tiendas virtuales y portales de pedidos B2B con Odoo mediante ingesta idempotente, sincronización de inventario y colas de excepciones para que los pedidos fallidos no desaparezcan en silencio.</p></div>
+                        <p>Conecta tiendas virtuales y portales de pedidos B2B con Odoo mediante ingesta idempotente, sincronización de inventario y colas de excepciones para que los pedidos fallidos no desaparezcan en silencio.</p>
                     </article>
-                    <article class="sales-row">
+                    <article class="engagement-card" data-reveal>
+                        <span class="engagement-meta">02 · FINANZAS</span>
                         <h3>Finanzas, facturación y conciliación</h3>
-                        <div><p>Sincroniza facturación, pagos y sistemas contables o fiscales con registros de auditoría claros, manejo de reintentos y conciliación de excepciones.</p></div>
+                        <p>Sincroniza facturación, pagos y sistemas contables o fiscales con registros de auditoría claros, manejo de reintentos y conciliación de excepciones.</p>
                     </article>
-                    <article class="sales-row">
+                    <article class="engagement-card" data-reveal>
+                        <span class="engagement-meta">03 · LOGÍSTICA</span>
                         <h3>Logística, almacén y 3PL</h3>
-                        <div><p>Entrega los pedidos confirmados a almacenes o operadores logísticos y devuelve estados de seguimiento y despacho de forma confiable a Odoo.</p></div>
+                        <p>Entrega los pedidos confirmados a almacenes o operadores logísticos y devuelve estados de seguimiento y despacho de forma confiable a Odoo.</p>
                     </article>
                 </div>
             </div>
         </section>
-        <section class="sales-section sales-soft">
+
+        <section class="sales-section">
             <div class="sales-wrap sales-split">
-                <h2>Por qué mantener las integraciones fuera del núcleo de Odoo</h2>
+                <div>
+                    <p class="sales-eyebrow">DECISIÓN DE ARQUITECTURA</p>
+                    <h2>Por qué mantener las integraciones fuera del núcleo de Odoo</h2>
+                </div>
                 <div>
                     <p>Incrustar scripts punto a punto directamente dentro de módulos personalizados de Odoo vuelve frágiles las actualizaciones de versión y oculta las transacciones fallidas. Aislamos la lógica de integración en una API externa o capa de eventos mantenible, con reglas claras de reintento, monitoreo y seguridad en cada actualización. Nota: Veridata Pro se enfoca en arquitectura de integración y automatización alrededor de despliegues existentes de Odoo, no en licenciamiento ni implementación de ERP central.</p>
                 </div>

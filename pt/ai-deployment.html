@@ -28,9 +28,9 @@
     <meta name="twitter:image" content="https://veridatapro.com/assets/images/og-veridata-pro.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;700&amp;display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;family=Public+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
     <link rel="stylesheet" href="../assets/css/styles.css">
-    <link rel="stylesheet" href="../assets/css/sales.css?v=7fc5617">
+    <link rel="stylesheet" href="../assets/css/sales.css?v=002a">
     <link rel="icon" href="../assets/images/favicon.ico">
     <script type="application/ld+json">
     {
@@ -64,38 +64,103 @@
 <body>
     <div id="header-placeholder"></div>
     <main class="sales-main">
-        <section class="sales-intro">
+        <section class="sales-home-intro">
             <div class="sales-wrap">
-                <h1>IA em Produção e Fluxos com Agentes</h1>
-                <p class="sales-lede">Leve um fluxo de IA de alto valor para produção com controles determinísticos, aprovações humanas e trilhas de auditoria — integrado diretamente aos seus sistemas ERP, CRM e em nuvem.</p>
-                <div class="sales-actions"><a class="btn-primary" href="contact.html?topic=ai">Fale sobre um fluxo de IA em produção</a></div>
+                <div class="hero-stage">
+                    <div class="sales-home-copy">
+                        <p class="sales-eyebrow">01 / IA EM PRODUÇÃO</p>
+                        <h1>IA em Produção e Fluxos com Agentes</h1>
+                        <p class="sales-lede">Leve um fluxo de IA de alto valor para produção com controles determinísticos, aprovações humanas e trilhas de auditoria — integrado diretamente aos seus sistemas ERP, CRM e em nuvem.</p>
+                        <div class="sales-actions">
+                            <a class="btn-primary" href="contact.html?topic=ai">Fale sobre um fluxo de IA em produção</a>
+                            <a class="sales-link" href="#forward-deployed">Modelo de entrega sênior</a>
+                        </div>
+                    </div>
+                    <div class="hero-media-frame">
+                        <img src="../assets/images/ai-governance-visual.webp"
+                            width="1120" height="700" fetchpriority="high" decoding="async"
+                            alt="Arquitetura de governança de IA mostrando validação de schema, aprovação humana e trilhas de auditoria conectadas a ERP e CRM">
+                        <div class="telemetry-overlay" aria-label="Controles de produção">
+                            <span class="telemetry-row"><strong>CONTROLES</strong> Schema · Políticas · Revisão Humana</span>
+                            <span class="telemetry-row"><strong>DESTINOS</strong> ERP · CRM · APIs AWS</span>
+                        </div>
+                    </div>
+                </div>
             </div>
         </section>
+
+        <section class="sales-section sales-soft">
+            <div class="sales-wrap">
+                <div class="blueprint-panel" data-reveal>
+                    <div class="blueprint-head">
+                        <span class="sales-eyebrow">TOPOLOGIA DE REFERÊNCIA</span>
+                        <span class="stack-chip">CONTROLE EM 4 ETAPAS</span>
+                    </div>
+                    <div class="blueprint-flow">
+                        <div class="blueprint-node">
+                            <span>01 · ENTRADA</span>
+                            <strong>Eventos e Documentos</strong>
+                            <p>E-mails, chamados, webhooks ou filas com contexto estruturado</p>
+                        </div>
+                        <span class="blueprint-arrow" aria-hidden="true">→</span>
+                        <div class="blueprint-node is-accent">
+                            <span>02 · PORTÃO DE POLÍTICA</span>
+                            <strong>Schema e Guardrails</strong>
+                            <p>Validação determinística, escopo de ferramentas e fallback explícito</p>
+                        </div>
+                        <span class="blueprint-arrow" aria-hidden="true">→</span>
+                        <div class="blueprint-node">
+                            <span>03 · REVISÃO HUMANA</span>
+                            <strong>Fila de Aprovação</strong>
+                            <p>Ações sensíveis ou de baixa confiança passam por decisão operacional</p>
+                        </div>
+                        <span class="blueprint-arrow" aria-hidden="true">→</span>
+                        <div class="blueprint-node">
+                            <span>04 · EXECUÇÃO E LOG</span>
+                            <strong>ERP / CRM + Auditoria</strong>
+                            <p>Gravação via API com histórico de prompts, fontes e decisões</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
         <section class="sales-section">
             <div class="sales-wrap">
+                <p class="sales-eyebrow">ARQUITETURA DE CONFIABILIDADE</p>
                 <h2>Feito para produção, não para demonstrações</h2>
-                <div class="sales-rows">
-                    <article class="sales-row">
+                <div class="engagement-grid">
+                    <article class="engagement-card" data-reveal>
+                        <span class="engagement-meta">01 · DETERMINISMO</span>
                         <h3>Controles determinísticos e guardrails</h3>
-                        <div><p>Envolva as chamadas ao modelo com validação de schema, regras de política, permissões limitadas para ferramentas e caminhos explícitos de fallback antes que qualquer ação toque registros de ERP, CRM ou financeiros.</p></div>
+                        <p>Envolva as chamadas ao modelo com validação de schema, regras de política, permissões limitadas para ferramentas e caminhos explícitos de fallback antes que qualquer ação toque registros de ERP, CRM ou financeiros.</p>
                     </article>
-                    <article class="sales-row">
+                    <article class="engagement-card" data-reveal>
+                        <span class="engagement-meta">02 · GOVERNANÇA</span>
                         <h3>Aprovações humanas e auditabilidade</h3>
-                        <div><p>Encaminhe ações de baixa confiança ou alto impacto para filas estruturadas de revisão. Registre prompts, fontes consultadas, chamadas de ferramentas, decisões e intervenções para que sua equipe possa auditar o comportamento e investigar incidentes.</p></div>
+                        <p>Encaminhe ações de baixa confiança ou alto impacto para filas estruturadas de revisão. Registre prompts, fontes consultadas, chamadas de ferramentas, decisões e intervenções para que sua equipe possa auditar o comportamento e investigar incidentes.</p>
                     </article>
-                    <article class="sales-row">
+                    <article class="engagement-card" data-reveal>
+                        <span class="engagement-meta">03 · INTEGRAÇÃO REAL</span>
                         <h3>Integração aos sistemas existentes</h3>
-                        <div><p>Conecte os fluxos aos sistemas que sua equipe já opera — APIs, ERP, CRM, chamados e pipelines de eventos na AWS — em vez de entregar interfaces de chat isoladas.</p></div>
+                        <p>Conecte os fluxos aos sistemas que sua equipe já opera — APIs, ERP, CRM, chamados e pipelines de eventos na AWS — em vez de entregar interfaces de chat isoladas.</p>
                     </article>
                 </div>
             </div>
         </section>
+
         <section class="sales-section sales-soft" id="forward-deployed">
-            <div class="sales-wrap sales-split">
-                <h2>Entrega sênior integrada à equipe (forward-deployed)</h2>
+            <div class="sales-wrap sales-split" data-reveal>
+                <div>
+                    <p class="sales-eyebrow">MODELO DE EXECUÇÃO</p>
+                    <h2>Entrega sênior integrada à equipe (forward-deployed)</h2>
+                </div>
                 <div>
                     <p>Um engenheiro principal atua diretamente com sua equipe de engenharia ou com o líder de entrega da consultoria. Começamos por um fluxo com escopo fechado, avaliamos com entradas reais de produção e casos de borda, conduzimos a implantação de ponta a ponta e documentamos monitoramento, escalonamento e responsabilidade antes da transição.</p>
-                    <a class="sales-link" href="how-we-work.html">Como trabalhamos</a>
+                    <div class="sales-actions">
+                        <a class="btn-primary" href="contact.html?topic=ai">Fale sobre um fluxo de IA em produção</a>
+                        <a class="sales-link" href="how-we-work.html">Como trabalhamos</a>
+                    </div>
                 </div>
             </div>
         </section>

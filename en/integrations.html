@@ -28,9 +28,9 @@
     <meta name="twitter:image" content="https://veridatapro.com/assets/images/og-veridata-pro.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;700&amp;display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;family=Public+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
     <link rel="stylesheet" href="../assets/css/styles.css">
-    <link rel="stylesheet" href="../assets/css/sales.css?v=7fc5617">
+    <link rel="stylesheet" href="../assets/css/sales.css?v=002a">
     <link rel="icon" href="../assets/images/favicon.ico">
     <script type="application/ld+json">
     {
@@ -64,50 +64,135 @@
 <body>
     <div id="header-placeholder"></div>
     <main class="sales-main">
-        <section class="sales-intro">
+        <section class="sales-home-intro">
             <div class="sales-wrap">
-                <h1>Enterprise Integration &amp; Automation</h1>
-                <p class="sales-lede">Connect ERP, CRM, commerce, and cloud systems through resilient API-led architecture. Replace brittle point-to-point scripts, rescue stalled rollouts, and establish clear operational ownership.</p>
-                <div class="sales-actions"><a class="btn-primary" href="contact.html?topic=integration">Discuss an integration</a></div>
+                <div class="hero-stage">
+                    <div class="sales-home-copy">
+                        <p class="sales-eyebrow">02 / ENTERPRISE INTEGRATION</p>
+                        <h1>Enterprise Integration &amp; Automation</h1>
+                        <p class="sales-lede">Connect ERP, CRM, commerce, and cloud systems through resilient API-led architecture. Replace brittle point-to-point scripts, rescue stalled rollouts, and establish clear operational ownership.</p>
+                        <div class="sales-actions">
+                            <a class="btn-primary" href="contact.html?topic=integration">Discuss an integration</a>
+                            <a class="sales-link" href="case-studies.html">See architecture cases</a>
+                        </div>
+                    </div>
+                    <div class="hero-media-frame">
+                        <img src="../assets/images/integration-topology-visual.webp"
+                            width="1120" height="700" fetchpriority="high" decoding="async"
+                            alt="3-tier API-led and event-driven integration topology across MuleSoft, SAP CPI, and AWS">
+                        <div class="telemetry-overlay" aria-label="Integration platforms">
+                            <span class="telemetry-row"><strong>PLATFORMS</strong> MuleSoft · SAP CPI · AWS</span>
+                            <span class="telemetry-row"><strong>PATTERNS</strong> API-Led · Event-Driven · Recovery</span>
+                        </div>
+                    </div>
+                </div>
             </div>
         </section>
+
         <section class="sales-section">
             <div class="sales-wrap">
+                <p class="sales-eyebrow">REFERENCE TOPOLOGY</p>
+                <h2>Decoupled 3-tier API-led and event-driven architecture</h2>
+                <p>Isolating channel contracts, orchestration logic, and backend adapters keeps core ERP and database upgrades from cascading into outages.</p>
+                <div class="blueprint-panel" data-reveal>
+                    <div class="blueprint-head">
+                        <span class="sales-eyebrow">API-LED &amp; EVENT-DRIVEN LAYER</span>
+                        <span class="stack-chip">TRACEABLE · RECOVERABLE</span>
+                    </div>
+                    <div class="blueprint-flow">
+                        <div class="blueprint-node">
+                            <span>EXPERIENCE LAYER</span>
+                            <strong>Channel &amp; Partner APIs</strong>
+                            <p>Versioned contracts for commerce, portals, mobile apps, and external partners.</p>
+                        </div>
+                        <span class="blueprint-arrow" aria-hidden="true">→</span>
+                        <div class="blueprint-node is-accent">
+                            <span>PROCESS &amp; EVENT BUS</span>
+                            <strong>Orchestration &amp; Queues</strong>
+                            <p>MuleSoft, SAP CPI, or AWS EventBridge/SQS handling retries, deduplication, and dead-letter recovery.</p>
+                        </div>
+                        <span class="blueprint-arrow" aria-hidden="true">→</span>
+                        <div class="blueprint-node">
+                            <span>SYSTEM LAYER</span>
+                            <strong>ERP, CRM &amp; Core DBs</strong>
+                            <p>Protected adapters to SAP, Salesforce, Oracle, Odoo, and cloud data stores.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="sales-section sales-soft">
+            <div class="sales-wrap">
+                <p class="sales-eyebrow">CORE PLATFORMS</p>
                 <h2>MuleSoft, SAP CPI, and AWS</h2>
-                <div class="sales-rows">
-                    <article class="sales-row">
+                <div class="engagement-grid">
+                    <article class="engagement-card" data-reveal>
+                        <span class="engagement-meta">01 · API-LED CONNECTIVITY</span>
                         <h3>MuleSoft (API-led architecture)</h3>
-                        <div><p>Design, build, or remediate Experience, Process, and System APIs linking commerce, finance, CRM, and core backends—with traceability, retry rules, and transaction recovery.</p></div>
+                        <p>Design, build, or remediate Experience, Process, and System APIs linking commerce, finance, CRM, and core backends—with traceability, retry rules, and transaction recovery.</p>
                     </article>
-                    <article class="sales-row">
+                    <article class="engagement-card" data-reveal>
+                        <span class="engagement-meta">02 · SAP ECOSYSTEM</span>
                         <h3>SAP CPI</h3>
-                        <div><p>Build and stabilize integration flows between SAP and surrounding order, billing, and operations systems, surfacing exceptions cleanly for operational review instead of failing silently.</p></div>
+                        <p>Build and stabilize integration flows between SAP and surrounding order, billing, and operations systems, surfacing exceptions cleanly for operational review instead of failing silently.</p>
                     </article>
-                    <article class="sales-row">
+                    <article class="engagement-card" data-reveal>
+                        <span class="engagement-meta">03 · SERVERLESS &amp; EVENTS</span>
                         <h3>AWS &amp; cloud integration</h3>
-                        <div><p>Architect event-driven serverless pipelines using API Gateway, Lambda, EventBridge, SQS, and managed databases for high-reliability system coordination and async workloads.</p></div>
+                        <p>Architect event-driven serverless pipelines using API Gateway, Lambda, EventBridge, SQS, and managed databases for high-reliability system coordination and async workloads.</p>
                     </article>
                 </div>
             </div>
         </section>
-        <section class="sales-section sales-soft">
+
+        <section class="sales-section">
             <div class="sales-wrap">
+                <p class="sales-eyebrow">SPECIALIZED PRACTICES</p>
                 <h2>Specialized ERP &amp; industry integrations</h2>
-                <div class="sales-rows">
-                    <article class="sales-row">
+                <div class="capability-grid">
+                    <a class="capability-card" href="healthcare-integration.html" data-reveal>
+                        <span class="capability-index">INDUSTRY / HEALTHCARE</span>
                         <h3>Healthcare systems</h3>
-                        <div>
-                            <p>Connect clinical systems and registries where record matching, traceability, and access matter. See how a MuleSoft integration coordinated registration and registry checks for plasma donors.</p>
-                            <div class="sales-actions"><a class="sales-link" href="healthcare-integration.html">Explore healthcare integration</a><a class="sales-link" href="case-studies.html#detailView-mulesoft-plasma">Read the MuleSoft case</a></div>
+                        <p>Connect clinical systems, labs, and registries where record matching, PII-safe identity resolution, traceability, and access boundaries matter.</p>
+                        <div class="capability-foot">
+                            <ul class="stack-chips" aria-label="Healthcare integration capabilities">
+                                <li class="stack-chip">HL7 / FHIR</li>
+                                <li class="stack-chip">MuleSoft</li>
+                                <li class="stack-chip">PII-Safe Matching</li>
+                            </ul>
+                            <svg class="sales-arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 12h17m-6-6 6 6-6 6"/></svg>
                         </div>
-                    </article>
-                    <article class="sales-row">
+                    </a>
+                    <a class="capability-card" href="odoo-integration.html" data-reveal>
+                        <span class="capability-index">ERP / ODOO</span>
                         <h3>Odoo integration</h3>
-                        <div>
-                            <p>Already running Odoo? We build clean external integration layers for e-commerce, fulfillment, and finance without brittle core customizations.</p>
-                            <a class="sales-link" href="odoo-integration.html">Explore Odoo integration</a>
+                        <p>Already running Odoo? We build clean external integration layers for e-commerce, fulfillment, and finance without brittle core customizations.</p>
+                        <div class="capability-foot">
+                            <ul class="stack-chips" aria-label="Odoo integration capabilities">
+                                <li class="stack-chip">External API Layer</li>
+                                <li class="stack-chip">Upgrade-Safe</li>
+                                <li class="stack-chip">3PL &amp; Finance</li>
+                            </ul>
+                            <svg class="sales-arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 12h17m-6-6 6 6-6 6"/></svg>
                         </div>
-                    </article>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <section class="sales-section sales-home-close">
+            <div class="sales-wrap sales-split">
+                <div>
+                    <p class="sales-eyebrow">NEXT STEP</p>
+                    <h2>Replacing brittle scripts or scaling API delivery?</h2>
+                </div>
+                <div>
+                    <p>Tell us which systems need to stay in sync and where failures occur today. We’ll review the topology and propose a scoped path to resilient production operations.</p>
+                    <div class="sales-actions">
+                        <a class="btn-primary" href="contact.html?topic=integration">Discuss an integration</a>
+                        <a class="sales-link" href="case-studies.html#detailView-mulesoft-plasma">Read the MuleSoft case</a>
+                    </div>
                 </div>
             </div>
         </section>

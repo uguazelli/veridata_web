@@ -1,81 +1,109 @@
-/* Custom styles for Case Studies reference architectures */
+/* Spec 002 — Architectural decision cards & technical Mermaid whiteboard */
+
 .sticky-notes-container {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-    gap: 2rem;
-    margin-top: 3rem;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.25rem;
+    margin-top: 1.5rem;
 }
+
 .sticky-note {
-    background: #fdf5c4; /* Soft yellow sticky note */
-    border-radius: 4px;
-    box-shadow: 0 4px 10px rgba(0,0,0,0.06);
-    padding: 1.5rem;
+    background: var(--surface, #FFFFFF);
+    border: 1px solid var(--rule, #DCE3E9);
+    border-left: 3px solid var(--accent, #0F5E5C);
+    border-radius: var(--radius-md, 6px);
+    box-shadow: var(--shadow-ambient, 0 1px 2px rgba(10, 24, 34, 0.04));
+    padding: 1.25rem 1.35rem;
     position: relative;
-    border-left: 5px solid #e2cc3f;
-    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    transition: border-color 180ms ease, box-shadow 180ms ease;
 }
+
 .sticky-note:hover {
-    transform: translateY(-4px) rotate(0.5deg);
-    box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+    border-color: var(--rule-strong, #BCC8D3);
+    border-left-color: var(--accent, #0F5E5C);
+    box-shadow: var(--shadow-card, 0 4px 12px rgba(10, 24, 34, 0.06));
 }
+
 .sticky-note-kicker {
-    font-size: 0.75rem;
-    font-weight: 700;
-    text-transform: uppercase;
-    color: #8c7b13;
-    margin-bottom: 0.5rem;
     display: block;
+    font-family: var(--mono, "IBM Plex Mono", ui-monospace, monospace);
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent, #0F5E5C);
+    margin-bottom: 0.45rem;
 }
+
 .sticky-note-title {
-    font-size: 1.1rem;
+    font-size: 1.05rem;
     font-weight: 700;
-    color: #403808;
-    margin-bottom: 1rem;
+    letter-spacing: -0.015em;
+    color: var(--ink, #0A1822);
+    margin-bottom: 0.65rem;
+    line-height: 1.3;
 }
+
 .sticky-note p {
-    font-size: 0.9rem;
-    line-height: 1.5;
-    color: #5d520d;
-    margin-bottom: 0.75rem;
+    font-size: 0.92rem;
+    line-height: 1.58;
+    color: var(--text-muted, #4A5B68);
+    margin: 0 0 0.65rem;
 }
+
+.sticky-note p:last-child {
+    margin-bottom: 0;
+}
+
 .sticky-note p strong {
-    color: #383105;
+    color: var(--ink, #0A1822);
+    font-weight: 600;
 }
+
 .sticky-note-solution {
     font-size: 0.9rem;
     font-weight: 600;
-    color: #0e5c5c; /* Accent teal for solution */
-    margin-top: 0.5rem;
+    color: var(--accent, #0F5E5C);
+    margin-top: 0.75rem;
+    padding-top: 0.65rem;
+    border-top: 1px solid var(--rule, #DCE3E9);
 }
 
-/* Custom styles for Diagram Containers to match Miro/Figma light board */
+/* Technical whiteboard container for Mermaid reference architectures */
 .diagram-wrap {
-    background: #f7f9fb !important;
-    border: 1px solid #e2e8f0 !important;
-    border-radius: 16px !important;
-    padding: 3rem 2rem !important;
-    box-shadow: inset 0 2px 4px rgba(0,0,0,0.02) !important;
+    background: var(--paper, #F6F8FA);
+    border: 1px solid var(--rule-strong, #BCC8D3);
+    border-radius: var(--radius-md, 6px);
+    padding: clamp(1.25rem, 3vw, 2.25rem);
+    margin-top: 1rem;
+    overflow-x: auto;
+    box-shadow: inset 0 1px 3px rgba(10, 24, 34, 0.04);
 }
 
-/* Subtle grid overlay for diagram wrap to look like a digital whiteboard */
 .whiteboard-bg {
-    background-size: 20px 20px !important;
-    background-image: linear-gradient(to right, #edf2f7 1px, transparent 1px),
-                      linear-gradient(to bottom, #edf2f7 1px, transparent 1px) !important;
+    background-color: var(--paper, #F6F8FA);
+    background-size: 24px 24px;
+    background-image:
+        linear-gradient(to right, rgba(15, 94, 92, 0.06) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(15, 94, 92, 0.06) 1px, transparent 1px);
 }
 
-/* Force all images inside Mermaid nodes to be scaled uniformly and centered */
+/* Uniform scaling and alignment for icons inside Mermaid nodes */
+.mermaid svg {
+    max-width: 100%;
+    height: auto;
+}
+
 .mermaid svg img {
-    width: 48px !important;
-    height: 48px !important;
-    max-width: 48px !important;
-    max-height: 48px !important;
+    width: 44px !important;
+    height: 44px !important;
+    max-width: 44px !important;
+    max-height: 44px !important;
     object-fit: contain !important;
     display: block !important;
     margin: 0 auto 6px auto !important;
 }
 
-/* Add some padding to Mermaid node labels containing images */
 .mermaid .node label {
     display: flex !important;
     flex-direction: column !important;
@@ -83,4 +111,10 @@
     justify-content: center !important;
     text-align: center !important;
     padding: 8px !important;
+}
+
+@media (max-width: 760px) {
+    .sticky-notes-container {
+        grid-template-columns: minmax(0, 1fr);
+    }
 }

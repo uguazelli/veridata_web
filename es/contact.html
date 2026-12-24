@@ -28,9 +28,9 @@
     <meta name="twitter:image" content="https://veridatapro.com/assets/images/og-veridata-pro.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;700&amp;display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;family=Public+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
     <link rel="stylesheet" href="../assets/css/styles.css">
-    <link rel="stylesheet" href="../assets/css/sales.css?v=7fc5617">
+    <link rel="stylesheet" href="../assets/css/sales.css?v=002a">
     <link rel="icon" href="../assets/images/favicon.ico">
 </head>
 <body>
@@ -38,13 +38,15 @@
     <main class="sales-main sales-contact">
         <section class="sales-intro">
             <div class="sales-wrap">
-                <h1>Hablemos de tu proyecto</h1>
-                <p class="sales-lede">Cuéntanos qué quieres mejorar y qué sistemas están involucrados, si los conoces.</p>
-
+                <div>
+                    <p class="sales-eyebrow">INGRESO TÉCNICO DIRECTO</p>
+                    <h1>Hablemos de tu proyecto</h1>
+                </div>
+                <p class="sales-lede">Cuéntanos qué quieres mejorar, qué sistemas están involucrados y dónde se frenó la entrega. Cada consulta es revisada directamente por Ugo Guazelli.</p>
             </div>
         </section>
         <section class="sales-section">
-            <div class="sales-wrap sales-contact-grid">
+            <div class="sales-wrap intake-grid">
                 <form class="sales-form" id="contact-form" action="/contact" method="post"
                     data-sending="Enviando…"
                     data-success="Mensaje enviado. Gracias por escribirnos."
@@ -66,16 +68,28 @@
                     <button type="submit" class="btn-primary">Enviar mensaje</button>
                     <p class="form-feedback" role="status"></p>
                 </form>
-                <aside class="sales-contact-aside">
-                    <div>
-                        <h2>¿Prefieres una llamada?</h2>
-                        <a class="sales-link" href="https://calendly.com/veridata/discovery">Agenda una llamada</a>
+
+                <aside class="intake-guarantees" data-reveal>
+                    <p class="sales-eyebrow">PROCESO DE RESPUESTA</p>
+                    <h2>Qué sucede a continuación</h2>
+                    <ul class="guarantee-list">
+                        <li>Revisión directa con Ugo Guazelli (ingeniero principal) — sin traspaso comercial</li>
+                        <li>Respuesta en un día hábil con preguntas iniciales de arquitectura</li>
+                        <li>Primer paso claro y acotado antes de cualquier compromiso largo</li>
+                        <li>Listo para NDA en cuentas de consultoras y entornos regulados</li>
+                    </ul>
+                    <div class="intake-direct">
+                        <div>
+                            <h3>Llamada de diagnóstico (30 min)</h3>
+                            <p>Revisamos sistemas involucrados, restricciones de cumplimiento y el alcance mínimo viable hacia producción.</p>
+                            <a class="sales-link" href="https://calendly.com/veridata/discovery" target="_blank" rel="noopener">Agenda una llamada</a>
+                        </div>
+                        <div>
+                            <h3>Canales directos</h3>
+                            <p><a class="sales-link" href="mailto:hello@veridatapro.com">hello@veridatapro.com</a></p>
+                            <p><a class="sales-link" href="https://wa.me/5491170823016" target="_blank" rel="noopener">Conversa por WhatsApp</a></p>
+                        </div>
                     </div>
-                    <div>
-                        <h2>Escríbenos</h2>
-                        <a class="sales-link" href="mailto:hello@veridatapro.com">hello@veridatapro.com</a>
-                    </div>
-                    <a class="sales-link" href="https://wa.me/5491170823016">Conversa por WhatsApp</a>
                 </aside>
             </div>
         </section>

@@ -28,9 +28,9 @@
     <meta name="twitter:image" content="https://veridatapro.com/assets/images/og-veridata-pro.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;700&amp;display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;family=Public+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
     <link rel="stylesheet" href="../assets/css/styles.css">
-    <link rel="stylesheet" href="../assets/css/sales.css?v=7fc5617">
+    <link rel="stylesheet" href="../assets/css/sales.css?v=002a">
     <link rel="icon" href="../assets/images/favicon.ico">
     <script type="application/ld+json">
     {
@@ -66,35 +66,99 @@
     <main class="sales-main">
         <section class="sales-intro">
             <div class="sales-wrap">
-                <h1>Odoo Integration Architecture</h1>
-                <p class="sales-lede">For companies already running Odoo that need reliable e-commerce, fulfillment, and finance integrations—built as a clean integration layer without brittle Odoo core customizations.</p>
-                <div class="sales-actions"><a class="btn-primary" href="contact.html?topic=integration">Discuss an Odoo integration</a><a class="sales-link" href="integrations.html">Enterprise Integration &amp; Automation</a></div>
+                <div>
+                    <p class="sales-eyebrow">SPECIALIZED ERP · UPGRADE-SAFE BOUNDARY</p>
+                    <h1>Odoo Integration Architecture</h1>
+                </div>
+                <p class="sales-lede">For companies already running Odoo that need reliable e-commerce, fulfillment, and finance integrations—built as a clean external integration layer without brittle Odoo core customizations.</p>
+                <div class="sales-actions">
+                    <a class="btn-primary" href="contact.html?topic=integration">Discuss an Odoo integration</a>
+                    <a class="sales-link" href="integrations.html">Enterprise Integration &amp; Automation</a>
+                </div>
             </div>
         </section>
+
         <section class="sales-section">
             <div class="sales-wrap">
+                <p class="sales-eyebrow">REFERENCE TOPOLOGY</p>
+                <h2>External API &amp; Event Layer vs. Clean Odoo Core</h2>
+                <p>Keeping orchestration, retry queues, and payload mapping outside custom Odoo modules protects version upgrades and makes failed transactions visible immediately.</p>
+                <div class="blueprint-panel" data-reveal>
+                    <div class="blueprint-head">
+                        <span class="sales-eyebrow">UPGRADE-SAFE BOUNDARY</span>
+                        <span class="stack-chip">DECOUPLED ERP</span>
+                    </div>
+                    <div class="blueprint-flow">
+                        <div class="blueprint-node">
+                            <span>SURROUNDING SYSTEMS</span>
+                            <strong>Storefronts, 3PL &amp; Finance</strong>
+                            <p>E-commerce channels, B2B portals, warehouses, carriers, and tax/billing platforms.</p>
+                        </div>
+                        <span class="blueprint-arrow" aria-hidden="true">→</span>
+                        <div class="blueprint-node is-accent">
+                            <span>INTEGRATION BOUNDARY</span>
+                            <strong>External API &amp; Event Layer</strong>
+                            <p>Idempotent ingestion, schema validation, retry policies, and dead-letter exception queues.</p>
+                        </div>
+                        <span class="blueprint-arrow" aria-hidden="true">→</span>
+                        <div class="blueprint-node">
+                            <span>ERP CORE</span>
+                            <strong>Clean Odoo Core</strong>
+                            <p>Standard API contracts with minimal core modifications so Odoo upgrades stay predictable.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="sales-section sales-soft">
+            <div class="sales-wrap">
+                <p class="sales-eyebrow">INTEGRATION DOMAINS</p>
                 <h2>Where we integrate Odoo</h2>
-                <div class="sales-rows">
-                    <article class="sales-row">
-                        <h3>E-commerce &amp; order workflows</h3>
-                        <div><p>Connect storefronts and B2B order portals to Odoo with idempotent order ingestion, inventory sync, and exception queues so failed orders do not disappear silently.</p></div>
+                <div class="engagement-grid">
+                    <article class="engagement-card" data-reveal>
+                        <span class="engagement-meta">01 · COMMERCE</span>
+                        <h3>E-commerce &amp; Orders</h3>
+                        <p>Connect storefronts and B2B order portals to Odoo with idempotent order ingestion, inventory sync, and exception queues so failed orders do not disappear silently.</p>
                     </article>
-                    <article class="sales-row">
-                        <h3>Finance, invoicing &amp; reconciliation</h3>
-                        <div><p>Synchronize billing, payments, and accounting or tax systems with clear audit trails, retry handling, and exception reconciliation.</p></div>
+                    <article class="engagement-card" data-reveal>
+                        <span class="engagement-meta">02 · FINANCE</span>
+                        <h3>Finance &amp; Reconciliation</h3>
+                        <p>Synchronize billing, payments, and accounting or tax systems with clear audit trails, retry handling, and exception reconciliation.</p>
                     </article>
-                    <article class="sales-row">
-                        <h3>Fulfillment, warehouse &amp; 3PL</h3>
-                        <div><p>Hand confirmed orders off to warehouses or shipping carriers and return tracking and fulfillment status reliably back into Odoo.</p></div>
+                    <article class="engagement-card" data-reveal>
+                        <span class="engagement-meta">03 · OPERATIONS</span>
+                        <h3>Fulfillment &amp; 3PL</h3>
+                        <p>Hand confirmed orders off to warehouses or shipping carriers and return tracking and fulfillment status reliably back into Odoo.</p>
                     </article>
                 </div>
             </div>
         </section>
-        <section class="sales-section sales-soft">
+
+        <section class="sales-section">
             <div class="sales-wrap sales-split">
-                <h2>Why keep integrations out of Odoo core</h2>
                 <div>
-                    <p>Embedding point-to-point integration scripts directly inside custom Odoo modules makes version upgrades fragile and obscures failed transactions. We isolate integration logic in a maintainable external API or event layer with clear retry rules, monitoring, and upgrade safety. Note: Veridata Pro focuses on integration architecture and automation around existing Odoo deployments—not Odoo licensing or core ERP implementation.</p>
+                    <p class="sales-eyebrow">ARCHITECTURAL DISCIPLINE</p>
+                    <h2>Why keep integrations out of Odoo core</h2>
+                </div>
+                <div>
+                    <p>Embedding point-to-point integration scripts directly inside custom Odoo modules makes version upgrades fragile and obscures failed transactions. We isolate integration logic in a maintainable external API or event layer with clear retry rules, monitoring, and upgrade safety.</p>
+                    <p>Note: Veridata Pro focuses on integration architecture and automation around existing Odoo deployments—not Odoo licensing or core ERP implementation.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="sales-section sales-home-close">
+            <div class="sales-wrap sales-split">
+                <div>
+                    <p class="sales-eyebrow">NEXT STEP</p>
+                    <h2>Need a clean integration layer around Odoo?</h2>
+                </div>
+                <div>
+                    <p>Share the storefronts, 3PLs, or financial systems connected to your Odoo instance. We’ll review the boundaries and propose a scoped architecture.</p>
+                    <div class="sales-actions">
+                        <a class="btn-primary" href="contact.html?topic=integration">Discuss an Odoo integration</a>
+                    </div>
                 </div>
             </div>
         </section>

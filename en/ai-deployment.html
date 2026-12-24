@@ -28,9 +28,9 @@
     <meta name="twitter:image" content="https://veridatapro.com/assets/images/og-veridata-pro.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;700&amp;display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;family=Public+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
     <link rel="stylesheet" href="../assets/css/styles.css">
-    <link rel="stylesheet" href="../assets/css/sales.css?v=7fc5617">
+    <link rel="stylesheet" href="../assets/css/sales.css?v=002a">
     <link rel="icon" href="../assets/images/favicon.ico">
     <script type="application/ld+json">
     {
@@ -64,38 +64,121 @@
 <body>
     <div id="header-placeholder"></div>
     <main class="sales-main">
-        <section class="sales-intro">
+        <section class="sales-home-intro">
             <div class="sales-wrap">
-                <h1>Production AI &amp; Agent Workflows</h1>
-                <p class="sales-lede">Move one high-value AI workflow into production with deterministic controls, human approvals, and audit trails—integrated directly into your ERP, CRM, and cloud systems.</p>
-                <div class="sales-actions"><a class="btn-primary" href="contact.html?topic=ai">Discuss a production AI workflow</a></div>
+                <div class="hero-stage">
+                    <div class="sales-home-copy">
+                        <p class="sales-eyebrow">01 / PRODUCTION AI &amp; GOVERNANCE</p>
+                        <h1>Production AI &amp; Agent Workflows</h1>
+                        <p class="sales-lede">Move one high-value AI workflow into production with deterministic controls, human approvals, and audit trails—integrated directly into your ERP, CRM, and cloud systems.</p>
+                        <div class="sales-actions">
+                            <a class="btn-primary" href="contact.html?topic=ai">Discuss a production AI workflow</a>
+                            <a class="sales-link" href="how-we-work.html">How we work</a>
+                        </div>
+                    </div>
+                    <div class="hero-media-frame">
+                        <img src="../assets/images/ai-governance-visual.webp"
+                            width="1120" height="700" fetchpriority="high" decoding="async"
+                            alt="Governed AI workflow architecture with deterministic policy gates, human review checkpoints, and audit trails">
+                        <div class="telemetry-overlay" aria-label="Governance controls">
+                            <span class="telemetry-row"><strong>CONTROLS</strong> Schema · Policy · Approval Gate</span>
+                            <span class="telemetry-row"><strong>TRACEABILITY</strong> Prompts · Tools · Audit Log</span>
+                        </div>
+                    </div>
+                </div>
             </div>
         </section>
+
         <section class="sales-section">
             <div class="sales-wrap">
+                <p class="sales-eyebrow">REFERENCE TOPOLOGY</p>
+                <h2>Deterministic boundaries around every model call</h2>
+                <p>Models generate proposals; deterministic software enforces contracts, permissions, and approval gates before any record is written to your core systems.</p>
+                <div class="blueprint-panel" data-reveal>
+                    <div class="blueprint-head">
+                        <span class="sales-eyebrow">GOVERNED EXECUTION PIPELINE</span>
+                        <span class="stack-chip">HUMAN-IN-THE-LOOP</span>
+                    </div>
+                    <div class="blueprint-flow">
+                        <div class="blueprint-node">
+                            <span>01 · INGESTION</span>
+                            <strong>Input &amp; Retrieval</strong>
+                            <p>Scoped context pulled from authorized ERP, CRM, and document sources.</p>
+                        </div>
+                        <span class="blueprint-arrow" aria-hidden="true">→</span>
+                        <div class="blueprint-node is-accent">
+                            <span>02 · DETERMINISTIC GATE</span>
+                            <strong>Schema &amp; Policy Guardrails</strong>
+                            <p>Strict payload validation, tool permission boundaries, and fallback rules.</p>
+                        </div>
+                        <span class="blueprint-arrow" aria-hidden="true">→</span>
+                        <div class="blueprint-node is-accent">
+                            <span>03 · REVIEW</span>
+                            <strong>Confidence Gate &amp; Human Approval</strong>
+                            <p>Low-confidence or high-impact actions route to structured review queues.</p>
+                        </div>
+                        <span class="blueprint-arrow" aria-hidden="true">→</span>
+                        <div class="blueprint-node">
+                            <span>04 · EXECUTION</span>
+                            <strong>ERP/CRM Write + Audit Trail</strong>
+                            <p>Idempotent API writes with immutable logs of inputs, decisions, and overrides.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="sales-section sales-soft">
+            <div class="sales-wrap">
+                <p class="sales-eyebrow">PRODUCTION CONTROLS</p>
                 <h2>Built for production, not demos</h2>
-                <div class="sales-rows">
-                    <article class="sales-row">
+                <div class="engagement-grid">
+                    <article class="engagement-card" data-reveal>
+                        <span class="engagement-meta">01 · DETERMINISTIC GUARDRAILS</span>
                         <h3>Deterministic controls &amp; guardrails</h3>
-                        <div><p>Wrap model calls in schema validation, policy rules, bounded tool permissions, and explicit fallback paths before any action touches ERP, CRM, or financial records.</p></div>
+                        <p>Wrap model calls in schema validation, policy rules, bounded tool permissions, and explicit fallback paths before any action touches ERP, CRM, or financial records.</p>
                     </article>
-                    <article class="sales-row">
+                    <article class="engagement-card" data-reveal>
+                        <span class="engagement-meta">02 · REVIEW &amp; TRACEABILITY</span>
                         <h3>Human approvals &amp; auditability</h3>
-                        <div><p>Route low-confidence or high-impact actions through structured review queues. Log prompts, retrieved sources, tool calls, decisions, and overrides so teams can audit behavior and investigate incidents.</p></div>
+                        <p>Route low-confidence or high-impact actions through structured review queues. Log prompts, retrieved sources, tool calls, decisions, and overrides so teams can audit behavior and investigate incidents.</p>
                     </article>
-                    <article class="sales-row">
+                    <article class="engagement-card" data-reveal>
+                        <span class="engagement-meta">03 · SYSTEM INTEGRATION</span>
                         <h3>Integration into existing systems</h3>
-                        <div><p>Connect workflows into the systems your team already operates—APIs, ERP, CRM, ticketing, and AWS event pipelines—instead of shipping isolated chat interfaces.</p></div>
+                        <p>Connect workflows into the systems your team already operates—APIs, ERP, CRM, ticketing, and AWS event pipelines—instead of shipping isolated chat interfaces.</p>
                     </article>
                 </div>
             </div>
         </section>
-        <section class="sales-section sales-soft" id="forward-deployed">
+
+        <section class="sales-section" id="forward-deployed">
             <div class="sales-wrap sales-split">
-                <h2>Senior forward-deployed delivery</h2>
+                <div>
+                    <p class="sales-eyebrow">DELIVERY MODEL</p>
+                    <h2>Senior forward-deployed delivery</h2>
+                </div>
                 <div>
                     <p>A principal engineer embeds directly with your engineering team or consulting delivery lead. We start with one scoped workflow, evaluate it against real production inputs and edge cases, own rollout end-to-end, and document monitoring, escalation, and ownership before handover.</p>
-                    <a class="sales-link" href="how-we-work.html">How we work</a>
+                    <div class="sales-actions">
+                        <a class="sales-link" href="how-we-work.html">How we work</a>
+                        <a class="sales-link" href="consulting-partners.html">For Consulting Firms</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="sales-section sales-home-close">
+            <div class="sales-wrap sales-split">
+                <div>
+                    <p class="sales-eyebrow">NEXT STEP</p>
+                    <h2>Have an AI workflow that needs to reach production?</h2>
+                </div>
+                <div>
+                    <p>Share the workflow, the target ERP or CRM systems, and the approval controls required. We’ll review the architecture and define a scoped first release.</p>
+                    <div class="sales-actions">
+                        <a class="btn-primary" href="contact.html?topic=ai">Discuss a production AI workflow</a>
+                    </div>
                 </div>
             </div>
         </section>

@@ -13,13 +13,13 @@ This file documents the current repository state, architecture, conventions, and
   - `functions/contact.js`: Cloudflare Pages Function exporting `onRequestPost` for `POST /contact`. Accepts `application/json` or `application/x-www-form-urlencoded` payloads (`name`, `email`, `company`, `message`, `lang`, `topic`), maps `topic` via a `Map` (`ai`, `integration`, `partnership`), and forwards emails via the Resend API (`https://api.resend.com/emails`).
     - Environment variables: `RESEND_API_KEY` (required), `CONTACT_TO_EMAIL` (default: `hello@veridatapro.com`), `CONTACT_FROM_EMAIL` (default: `onboarding@resend.dev`).
 - **External Runtime Dependencies (CDN):**
-  - Google Fonts: `Public Sans` (weights `400`, `600`, `700`). Legacy `privacy.html` also loads `Material Symbols Outlined`.
+  - Google Fonts: `Public Sans` (weights `400`, `500`, `600`, `700`) and `IBM Plex Mono` (weights `400`, `500`, `600`). Legacy `privacy.html` also loads `Material Symbols Outlined`.
   - Mermaid.js v10 (`https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs`), lazy-loaded by `assets/js/case-studies.js` when a `<details class="case-architecture">` block is opened. Mermaid diagrams reference external icons from `icons8.com` and `raw.githubusercontent.com/awslabs/aws-icons-for-plantuml`.
 
 ### Build, Lint & Dev Commands
 
 - **Build command:** None (static files are deployed directly from root).
-  - *Manual cache-busting:* Active commercial pages load `../assets/css/sales.css?v=7fc5617`. Whenever `assets/css/sales.css` is modified, update the `?v=` query parameter across all 27 referencing HTML files (9 per locale).
+  - *Manual cache-busting:* Active commercial pages load `../assets/css/sales.css?v=002a`. Whenever `assets/css/sales.css` is modified, update the `?v=` query parameter across all 30 referencing HTML files (10 per locale, including `leadership.html`).
 - **Local dev preview:** Must be served over HTTP (not `file://`) because `assets/js/main.js` fetches `components/header.html` and `components/footer.html` dynamically:
   - Static HTTP server: `python3 -m http.server 8000` (preview at `http://localhost:8000/en/`).
   - Cloudflare Pages local emulation (to test `_redirects` and `POST /contact`): `npx wrangler pages dev .` (requires Wrangler if installed).
@@ -42,7 +42,8 @@ This file documents the current repository state, architecture, conventions, and
 .
 ├── AGENTS.md                           # This guide (baseline state + spec workflow)
 ├── specs/                              # Approved and draft specs before any code changes
-│   └── 001-enterprise-repositioning.md  # Implemented
+│   ├── 001-enterprise-repositioning.md  # Implemented
+│   └── 002-high-trust-commercial-redesign.md  # Implemented
 ├── .agents/skills/veridata-design-system/SKILL.md  # Brand visual guidelines ("Sturdy & Clear")
 ├── index.html                          # Root browser language redirector (window.enableLanguageRedirect = true)
 ├── _redirects                          # Cloudflare Pages 301 redirects
@@ -52,20 +53,20 @@ This file documents the current repository state, architecture, conventions, and
 ├── Veridata_Pro_Reference_Architectures.{docx,pdf}  # Reference architecture documents
 ├── components/
 │   ├── header.html                     # Shared desktop nav + mobile <dialog id="mobile-menu">
-│   ├── footer.html                     # Shared footer (brand, social, services, company, legal)
+│   ├── footer.html                     # Shared deep naval-ink footer (brand, tagline, social, services, company, legal)
 │   └── critical-support.html           # Legacy unreferenced partial (not loaded by any page)
 ├── functions/
 │   └── contact.js                      # Cloudflare Pages Function (POST /contact → Resend)
 ├── assets/
 │   ├── css/
-│   │   ├── styles.css                  # ~8,607 lines: :root tokens, legacy pages, shared header/footer (L8488–8607)
-│   │   ├── sales.css                   # 531 lines: editorial commercial layout system (.sales-*)
-│   │   └── case-studies.css            # 87 lines: Mermaid whiteboard container & sticky-note tradeoff styles
+│   │   ├── styles.css                  # ~8,880 lines: :root tokens, legacy pages, shared header/footer
+│   │   ├── sales.css                   # ~1,542 lines: Crisp Architectural Light & Deep Ink commercial layout system
+│   │   └── case-studies.css            # ~120 lines: Mermaid whiteboard container & decision-grid styles
 │   ├── js/
-│   │   ├── main.js                     # 121 lines: lang redirect, header/footer fetch + i18n, nav active states, mobile dialog
-│   │   ├── contact-form.js             # 43 lines: ?topic= preselect + async POST /contact + status feedback
-│   │   └── case-studies.js             # 28 lines: lazy-loads Mermaid v10 on .case-architecture toggle
-│   └── images/                         # 8 actively referenced assets, 12 unreferenced legacy/diagram assets
+│   │   ├── main.js                     # ~174 lines: lang redirect, header/footer fetch + i18n, nav active states, mobile dialog, sticky scroll & reveal
+│   │   ├── contact-form.js             # ~42 lines: ?topic= preselect + async POST /contact + status feedback
+│   │   └── case-studies.js             # ~27 lines: lazy-loads Mermaid v10 on .case-architecture toggle
+│   └── images/                         # 10 actively referenced assets, 14 unreferenced legacy/diagram assets
 ├── en/                                 # 12 English HTML pages (lang="en") — source of truth
 ├── pt/                                 # 12 Portuguese HTML pages (lang="pt-BR") — exact filename mirror
 └── es/                                 # 12 Spanish HTML pages (lang="es") — exact filename mirror
@@ -75,23 +76,26 @@ This file documents the current repository state, architecture, conventions, and
 
 | Role | Token / Selector | Value |
 |---|---|---|
-| Typeface | `--sans` | `"Public Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif` (`400` body, `600` UI/links, `700` headings) |
-| Paper / Surface | `--paper` / `--surface` / `--surface-2` | `#F4F1EA` / `#FFFCF7` / `#ECE8DF` |
-| Ink / Text | `--ink` / `--text` / `--text-muted` / `--text-dim` | `#101820` / `#242D32` / `#566068` / `#626B6C` |
-| Rules | `--rule` / `--rule-strong` | `#DDD7CC` / `#C8C0B4` |
-| Teal (system, links, active nav) | `--accent` / `--accent-live` / `.sales-link`, `.sales-arrow` | `#39756F` / `#71B6A8` / `#295f57` |
-| Terracotta (primary CTA only) | `--cta` / `--cta-strong` / `--sales-action` / `--sales-action-hover` | `#C64B1B` / `#A83D13` / `#a6441e` / `#843316` |
+| Typeface (UI / Editorial) | `--sans` | `"Public Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif` (`400`, `500`, `600`, `700`) |
+| Typeface (Mono / Technical) | `--mono` | `"IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace` (`400`, `500`, `600`) |
+| Paper / Surface | `--paper` / `--surface` / `--surface-2` | `#F6F8FA` / `#FFFFFF` / `#EDF1F5` |
+| Ink / Dark Surface | `--ink` / `--ink-elevated` | `#0A1822` / `#102331` |
+| Text (Light Surfaces) | `--text` / `--text-muted` / `--text-dim` | `#13222E` / `#4A5B68` / `#647684` |
+| Rules | `--rule` / `--rule-strong` | `#DCE3E9` / `#BCC8D3` |
+| Teal (system, links, active nav) | `--accent` / `--accent-live` | `#0F5E5C` / `#38A39D` |
+| Terracotta (primary CTA only) | `--cta` / `--cta-strong` | `#C44D20` / `#A33D16` |
 | Rare focus/data blue | `--blue` | `#1A56B5` |
 
-> **Note on design skill alignment:** `.agents/skills/veridata-design-system/SKILL.md` establishes the "Sturdy & Clear" rules (teal = system, terracotta = action only, ink dark bands for authority, thin rules over shadows, Public Sans 700 headlines, square-ish geometry, no SaaS gradients). Commit `7fc5617` warmed the live website palette from cool paper (`#F8FAFA`) to warm paper (`#F4F1EA` / `#FFFCF7`). Always match the live CSS tokens in `styles.css` and `sales.css` when updating website pages.
+> **Note on design skill alignment:** `.agents/skills/veridata-design-system/SKILL.md` establishes the "Sturdy & Clear" rules (teal = system, terracotta = action only, ink dark bands for authority, thin rules over shadows, Public Sans 700 headlines, square-ish geometry, no SaaS gradients). Spec 002 shifted the live website palette to **Crisp Architectural Light & Deep Naval Ink** (`#F6F8FA` / `#FFFFFF` / `#0A1822`) with `IBM Plex Mono` for technical labels and indices. Always match the live CSS tokens in `styles.css` and `sales.css` when updating website pages.
 
 ### JavaScript Modules & Shared Components
 
 - `assets/js/main.js`:
   - Redirects `/` to `./{en|pt|es}/index.html` when `window.enableLanguageRedirect = true` (falls back to `en`).
-  - Holds `translations.pt` and `translations.es` for `data-i18n` and `data-i18n-label` attributes in `components/header.html` and `components/footer.html` (EN strings are inline defaults).
+  - Holds `translations.pt` and `translations.es` for `data-i18n` and `data-i18n-label` attributes in `components/header.html` and `components/footer.html` (EN strings are inline defaults), including `footer.tagline` and `footer.book`.
   - `loadComponent()` fetches `header.html` and `footer.html` using `window.resRoot` (`'../'`), rewrites `[data-relative-src]` image paths, translates chrome, and initializes navigation.
   - `setupNavigation()` marks `aria-current="page"` and `.active`, maps `integrationPages = ['odoo-integration', 'healthcare-integration']` to highlight `integrations.html`, rewrites `[data-language]` switcher links preserving page/query/hash, and drives `<dialog id="mobile-menu">` (desktop breakpoint `min-width: 1100px`).
+  - Adds `.is-scrolled` sticky-header scroll state and runs an `IntersectionObserver`-based `[data-reveal]` scroll reveal (respecting `prefers-reduced-motion`).
 - `assets/js/contact-form.js`: Reads `?topic=` from query string (`ai`, `integration`, `partnership`) to preselect `#topic`, submits form JSON via `fetch(inquiry.action, { method: 'POST' })`, and displays localized `data-sending` / `data-success` / `data-error` text.
 - `assets/js/case-studies.js`: Lazy-imports Mermaid v10 when a `.case-architecture` `<details>` element is toggled open; hides `.diagram-wrap` cleanly if the CDN cannot load.
 - `functions/contact.js`: Maps `topic` keys to email labels (`ai` → `Production AI & Agent Workflows`, `integration` → `Enterprise Integration & Automation`, `partnership` → `Consulting firm partnership`).
@@ -105,14 +109,14 @@ This file documents the current repository state, architecture, conventions, and
 
 ### Image Assets Inventory (`assets/images/`)
 
-- **Actively referenced (8):** `favicon.ico`, `logo.png` (500×500), `linkedin.png` (512×512), `whatsapp.png` (512×512), `operations-studio.webp` (1120×840), `operations-studio-small.webp` (640×480), `ugo-guazelli.jpg` (800×800), `og-veridata-pro.png` (1200×630, OG/Twitter preview card).
-- **Unreferenced legacy/diagram assets (12):** `aws_serverless_erp_architecture.png`, `csl_mulesoft_martech_architecture.png`, `healthcare_integration.png`, `integrations.jpg`, `integrations.png`, `lambda_nodejs_architecture.png`, `mulesoft_apiled_architecture.png`, `odoo_integrations.jpg`, `odoo_integrations.png`, `revops.png`, `team_collaboration.png`, `verigate_security_architecture.png`.
+- **Actively referenced (10):** `favicon.ico`, `logo.png` (500×500), `linkedin.png` (512×512), `whatsapp.png` (512×512), `hero-architecture.webp` (1200×900), `hero-architecture-small.webp` (640×480), `ai-governance-visual.webp` (1120×700), `integration-topology-visual.webp` (1120×700), `ugo-guazelli.jpg` (800×800), `og-veridata-pro.png` (1200×630, refreshed OG/Twitter preview card).
+- **Unreferenced legacy/diagram assets (14):** `aws_serverless_erp_architecture.png`, `csl_mulesoft_martech_architecture.png`, `healthcare_integration.png`, `integrations.jpg`, `integrations.png`, `lambda_nodejs_architecture.png`, `mulesoft_apiled_architecture.png`, `odoo_integrations.jpg`, `odoo_integrations.png`, `operations-studio.webp`, `operations-studio-small.webp`, `revops.png`, `team_collaboration.png`, `verigate_security_architecture.png`.
 
 ---
 
-## 3. Current Content Architecture (Post-Spec 001)
+## 3. Current Content Architecture (Post-Spec 002)
 
-> Reflects the live repository after `specs/001-enterprise-repositioning.md` (`Implemented`).
+> Reflects the live repository after `specs/001-enterprise-repositioning.md` (`Implemented`) and `specs/002-high-trust-commercial-redesign.md` (`Implemented`).
 
 ### Navigation & Footer
 
@@ -138,7 +142,7 @@ This file documents the current repository state, architecture, conventions, and
 | `healthcare-integration.html` | `/en/healthcare-integration` | `Healthcare systems integration` (Secondary industry page) | `styles.css` + `sales.css` | Title + meta description + OG/Twitter |
 | `case-studies.html` | `/en/case-studies` | `Work we’ve delivered` (3 expandable Mermaid cases) | `styles.css` + `case-studies.css` + `sales.css` | Title + meta description + OG/Twitter |
 | `how-we-work.html` | `/en/how-we-work` | `How we work` (3-step delivery overview) | `styles.css` + `sales.css` | Title + meta description + OG/Twitter |
-| `leadership.html` | `/en/leadership` | `Ugo Guazelli` (Founder bio, timeline, certifications; stat cards: `15+`, `MuleSoft`, `AWS`, `API-Led`) | `styles.css` (legacy layout) | `Organization` + `Person` + `WebPage` JSON-LD + OG/Twitter |
+| `leadership.html` | `/en/leadership` | `Ugo Guazelli` (Founder bio, timeline, certifications; credential cards: `15+`, `MuleSoft`, `AWS`, `API-Led`) | `styles.css` + `sales.css?v=002a` | `Organization` + `Person` + `WebPage` JSON-LD + OG/Twitter |
 | `contact.html` | `/en/contact` | `Discuss your project` (Form + Calendly + email + WhatsApp) | `styles.css` + `sales.css` | Title + meta description + OG/Twitter |
 | `pricing.html` | `/en/pricing` (301 → `/en/how-we-work`) | Redirect stub (`noindex,follow`) | None | Meta refresh redirect |
 | `privacy.html` | `/en/privacy` | `PRIVACY POLICY AND DATA TERMS OF USE` | `styles.css` (legacy layout) | Title + meta description only |
@@ -147,7 +151,7 @@ This file documents the current repository state, architecture, conventions, and
 
 ### Existing Service Offerings & Homepage Positioning
 
-- **Homepage (`index.html`):** Targets consulting firms (delivery leads, practice directors, partner architects) and mid-market/enterprise engineering leaders. Leads with MuleSoft, SAP CPI, and AWS architecture paired with governed production AI workflows; spotlights `#detailView-mulesoft-plasma` in `.sales-proof`; pairs *For Consulting Firms* with Ugo Guazelli's founder bio (15+ years, Deloitte, Accenture, Ubisoft, MuleSoft, AWS); retains `operations-studio.webp` / `operations-studio-small.webp` unchanged pending Spec 002.
+- **Homepage (`index.html`):** Targets consulting firms (delivery leads, practice directors, partner architects) and mid-market/enterprise engineering leaders. Leads with MuleSoft, SAP CPI, and AWS architecture paired with governed production AI workflows on a deep naval-ink `.hero-stage` featuring `hero-architecture.webp` / `hero-architecture-small.webp`; spotlights `#detailView-mulesoft-plasma` in `.proof-dossier`; pairs *For Consulting Firms* with Ugo Guazelli's founder bio (15+ years, Deloitte, Accenture, Ubisoft, CSL, MuleSoft, AWS).
 - **Primary services:**
   1. *Production AI & Agent Workflows* (`ai-deployment.html`): Single-workflow production AI with deterministic controls, human approvals, and audit trails delivered via senior forward-deployed engineering.
   2. *Enterprise Integration & Automation* (`integrations.html`): MuleSoft, SAP CPI, and AWS API-led/event-driven integration, with secondary links to *Healthcare systems* (`healthcare-integration.html`) and *Odoo integration* (`odoo-integration.html`).
@@ -169,7 +173,7 @@ This file documents the current repository state, architecture, conventions, and
 
 - **Copywriting voice:** Grounded, direct, senior engineering tone. Name specific systems, architecture boundaries, failure modes, controls, and ownership. Avoid hype words ("revolutionary", "10x", "supercharge", "game-changing", "seamless magic", generic SaaS fluff).
 - **Brand naming:** Standardize on `Veridata Pro` in visible copy, metadata, and JSON-LD (clean up legacy `VeriData` / `Veridata` occurrences inside files you edit).
-- **Visual discipline:** Preserve the warm editorial design system (`styles.css` + `sales.css`). One terracotta CTA button per section/view; teal for system accents, links, and active indicators; dark ink bands (`#101820`) for hero/closing authority; thin rules over shadows; Public Sans only.
+- **Visual discipline:** Preserve the Crisp Architectural Light & Deep Naval Ink design system (`styles.css` + `sales.css?v=002a`). One terracotta CTA button per section/view (`#C44D20` / `#A33D16`); precision teal (`#0F5E5C` / `#38A39D`) for system accents, links, and active indicators; deep naval ink bands (`#0A1822` / `#102331`) for hero, closing authority, and footer; thin rules over heavy shadows; `Public Sans` + `IBM Plex Mono` only.
 - **Localization sync (EN / PT / ES):**
   - `en/` is the source of truth. Every copy, layout, metadata, route, or schema change must be mirrored in `pt/` (`lang="pt-BR"`) and `es/` (`lang="es"`) in the same session/PR.
   - Whenever `components/header.html` or `components/footer.html` text changes, update `translations.pt` and `translations.es` in `assets/js/main.js`.

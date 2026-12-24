@@ -28,9 +28,9 @@
     <meta name="twitter:image" content="https://veridatapro.com/assets/images/og-veridata-pro.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;700&amp;display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;family=Public+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
     <link rel="stylesheet" href="../assets/css/styles.css">
-    <link rel="stylesheet" href="../assets/css/sales.css?v=7fc5617">
+    <link rel="stylesheet" href="../assets/css/sales.css?v=002a">
     <link rel="icon" href="../assets/images/favicon.ico">
 </head>
 <body>
@@ -38,33 +38,99 @@
     <main class="sales-main">
         <section class="sales-intro">
             <div class="sales-wrap">
-                <h1>Integração de sistemas de saúde</h1>
+                <div>
+                    <p class="sales-eyebrow">INTEGRAÇÃO ESPECIALIZADA · SAÚDE REGULADA</p>
+                    <h1>Integração de sistemas de saúde</h1>
+                </div>
                 <p class="sales-lede">Conecte sistemas clínicos, laboratórios e registros para que as equipes rastreiem a origem dos dados e tratem falhas no envio.</p>
-                <div class="sales-actions"><a class="btn-primary" href="contact.html?topic=integration">Fale sobre uma integração</a><a class="sales-link" href="integrations.html">Integração Corporativa e Automação</a></div>
+                <div class="sales-actions">
+                    <a class="btn-primary" href="contact.html?topic=integration">Fale sobre uma integração</a>
+                    <a class="sales-link" href="integrations.html">Integração Corporativa e Automação</a>
+                </div>
             </div>
         </section>
+
+        <section class="sales-section sales-soft">
+            <div class="sales-wrap">
+                <div class="blueprint-panel" data-reveal>
+                    <div class="blueprint-head">
+                        <span class="sales-eyebrow">TOPOLOGIA DE REFERÊNCIA</span>
+                        <span class="stack-chip">API-LED + PROTEÇÃO DE PII</span>
+                    </div>
+                    <div class="blueprint-flow">
+                        <div class="blueprint-node">
+                            <span>SISTEMAS CLÍNICOS</span>
+                            <strong>Prontuários e Apps</strong>
+                            <p>Portais clínicos, cadastro móvel e canais de atendimento</p>
+                        </div>
+                        <span class="blueprint-arrow" aria-hidden="true">→</span>
+                        <div class="blueprint-node is-accent">
+                            <span>FRONTEIRA DE API SEGURA</span>
+                            <strong>API-Led + Hash de PII</strong>
+                            <p>HL7, FHIR, controle de acesso, correspondência e auditoria</p>
+                        </div>
+                        <span class="blueprint-arrow" aria-hidden="true">→</span>
+                        <div class="blueprint-node">
+                            <span>REGISTROS E LEGADOS</span>
+                            <strong>Registros e DMS</strong>
+                            <p>Consultas de elegibilidade, laboratórios e eventos de compliance</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
         <section class="sales-section">
             <div class="sales-wrap">
+                <p class="sales-eyebrow">INTEROPERABILIDADE CLÍNICA</p>
                 <h2>O que podemos conectar</h2>
-                <div class="sales-rows">
-                    <article class="sales-row">
+                <div class="capability-grid">
+                    <article class="capability-card" data-reveal>
+                        <span class="capability-index">01 / PRONTUÁRIOS E REGISTROS</span>
                         <h3>Prontuários e registros</h3>
-                        <div><p>Troque informações entre prontuários e registros usando APIs, HL7 ou FHIR conforme a necessidade do processo.</p></div>
+                        <p>Troque informações entre prontuários e registros usando APIs, HL7 ou FHIR conforme a necessidade do processo, com contratos claros e isolamento de sistemas legados.</p>
+                        <div class="capability-foot">
+                            <ul class="stack-chips" aria-label="Padrões suportados">
+                                <li class="stack-chip">APIs REST</li>
+                                <li class="stack-chip">HL7</li>
+                                <li class="stack-chip">FHIR</li>
+                            </ul>
+                        </div>
                     </article>
-                    <article class="sales-row">
+                    <article class="capability-card" data-reveal>
+                        <span class="capability-index">02 / DIAGNÓSTICOS E EXCEÇÕES</span>
                         <h3>Laboratórios e diagnósticos</h3>
-                        <div><p>Encaminhe solicitações e resultados, verifique registros ausentes ou sem correspondência e dê à equipe meios de investigar exceções.</p></div>
+                        <p>Encaminhe solicitações e resultados, verifique registros ausentes ou sem correspondência e dê à equipe meios claros de investigar e reprocessar exceções.</p>
+                        <div class="capability-foot">
+                            <ul class="stack-chips" aria-label="Controles operacionais">
+                                <li class="stack-chip">Correspondência</li>
+                                <li class="stack-chip">Rastreabilidade</li>
+                                <li class="stack-chip">Recuperação</li>
+                            </ul>
+                        </div>
                     </article>
                 </div>
             </div>
         </section>
-        <section class="sales-section sales-soft">
-            <div class="sales-wrap sales-split">
-                <h2>Na prática</h2>
-                <div>
+
+        <section class="sales-section sales-proof">
+            <div class="sales-wrap">
+                <article class="proof-dossier" data-reveal>
+                    <div class="dossier-header">
+                        <div>
+                            <p class="sales-eyebrow">NA PRÁTICA · CASO DE REFERÊNCIA</p>
+                            <h2>Cadastro de doadores de plasma conectado aos registros clínicos</h2>
+                        </div>
+                        <ul class="stack-chips" aria-label="Stack do caso">
+                            <li class="stack-chip">MuleSoft</li>
+                            <li class="stack-chip">Salesforce Health Cloud</li>
+                            <li class="stack-chip">Oracle DMS</li>
+                            <li class="stack-chip">Data360</li>
+                        </ul>
+                    </div>
                     <p>Uma integração MuleSoft conectou o cadastro de doadores de plasma, a verificação de identidade e as atualizações de registros. O projeto considerou o acesso a dados sensíveis e separou os sistemas clínicos dos aplicativos que os utilizam.</p>
                     <a class="sales-link" href="case-studies.html#detailView-mulesoft-plasma">Leia o caso MuleSoft</a>
-                </div>
+                </article>
             </div>
         </section>
     </main>

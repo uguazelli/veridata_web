@@ -28,9 +28,9 @@
     <meta name="twitter:image" content="https://veridatapro.com/assets/images/og-veridata-pro.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;700&amp;display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;family=Public+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
     <link rel="stylesheet" href="../assets/css/styles.css">
-    <link rel="stylesheet" href="../assets/css/sales.css?v=7fc5617">
+    <link rel="stylesheet" href="../assets/css/sales.css?v=002a">
     <link rel="icon" href="../assets/images/favicon.ico">
 </head>
 <body>
@@ -38,32 +38,118 @@
     <main class="sales-main">
         <section class="sales-intro">
             <div class="sales-wrap">
-                <h1>Healthcare systems integration</h1>
-                <p class="sales-lede">Connect clinical systems, labs, and registries so teams can trace where a record came from and follow up when a handoff fails.</p>
-                <div class="sales-actions"><a class="btn-primary" href="contact.html?topic=integration">Discuss an integration</a><a class="sales-link" href="integrations.html">Integration &amp; Automation</a></div>
+                <div>
+                    <p class="sales-eyebrow">REGULATED HEALTHCARE · API-LED</p>
+                    <h1>Healthcare systems integration</h1>
+                </div>
+                <p class="sales-lede">Connect clinical systems, labs, and registries so teams can trace where a record came from, protect sensitive payloads, and follow up when a handoff fails.</p>
+                <div class="sales-actions">
+                    <a class="btn-primary" href="contact.html?topic=integration">Discuss an integration</a>
+                    <a class="sales-link" href="integrations.html">Enterprise Integration &amp; Automation</a>
+                </div>
             </div>
         </section>
+
         <section class="sales-section">
             <div class="sales-wrap">
+                <p class="sales-eyebrow">REFERENCE TOPOLOGY</p>
+                <h2>PII-safe boundaries between clinical channels and registries</h2>
+                <p>Separating channel apps from backend databases through a governed API layer keeps sensitive identifiers protected while giving operations teams full audit visibility.</p>
+                <div class="blueprint-panel" data-reveal>
+                    <div class="blueprint-head">
+                        <span class="sales-eyebrow">CLINICAL DATA BOUNDARY</span>
+                        <span class="stack-chip">HL7 · FHIR · API-LED</span>
+                    </div>
+                    <div class="blueprint-flow">
+                        <div class="blueprint-node">
+                            <span>SOURCE SYSTEMS</span>
+                            <strong>Clinical Systems / HL7 / FHIR</strong>
+                            <p>EHRs, Salesforce Health Cloud, mobile registration, and lab order feeds.</p>
+                        </div>
+                        <span class="blueprint-arrow" aria-hidden="true">→</span>
+                        <div class="blueprint-node is-accent">
+                            <span>GOVERNED ORCHESTRATION</span>
+                            <strong>Hashed PII-Safe API Boundary</strong>
+                            <p>One-way encrypted identity matching, access controls, and real-time exception routing.</p>
+                        </div>
+                        <span class="blueprint-arrow" aria-hidden="true">→</span>
+                        <div class="blueprint-node">
+                            <span>COMPLIANCE TARGETS</span>
+                            <strong>Registries &amp; Audit Log</strong>
+                            <p>Deferral registries, clinical DMS databases, and immutable event trails.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="sales-section sales-soft">
+            <div class="sales-wrap">
+                <p class="sales-eyebrow">CAPABILITIES</p>
                 <h2>What we can connect</h2>
-                <div class="sales-rows">
-                    <article class="sales-row">
+                <div class="capability-grid">
+                    <article class="capability-card" data-reveal>
+                        <span class="capability-index">01 / CLINICAL &amp; REGISTRIES</span>
                         <h3>Clinical records and registries</h3>
-                        <div><p>Exchange records between clinical systems and registries using APIs, HL7, or FHIR as the workflow requires.</p></div>
+                        <p>Exchange records between clinical systems and registries using APIs, HL7, or FHIR as the workflow requires—with deterministic record matching and strict access boundaries.</p>
+                        <div class="capability-foot">
+                            <ul class="stack-chips" aria-label="Clinical protocols">
+                                <li class="stack-chip">HL7</li>
+                                <li class="stack-chip">FHIR</li>
+                                <li class="stack-chip">PII-Safe Matching</li>
+                            </ul>
+                        </div>
                     </article>
-                    <article class="sales-row">
+                    <article class="capability-card" data-reveal>
+                        <span class="capability-index">02 / LABS &amp; DIAGNOSTICS</span>
                         <h3>Labs and diagnostics</h3>
-                        <div><p>Route orders and results with checks for missing or unmatched records, and give staff a way to investigate exceptions.</p></div>
+                        <p>Route orders and results with validation checks for missing or unmatched records, and give clinical and operations staff a clear queue to investigate exceptions.</p>
+                        <div class="capability-foot">
+                            <ul class="stack-chips" aria-label="Lab reliability">
+                                <li class="stack-chip">Exception Queues</li>
+                                <li class="stack-chip">Traceability</li>
+                                <li class="stack-chip">Audit Logs</li>
+                            </ul>
+                        </div>
                     </article>
                 </div>
             </div>
         </section>
-        <section class="sales-section sales-soft">
+
+        <section class="sales-section sales-proof">
+            <div class="sales-wrap">
+                <article class="proof-dossier" data-reveal>
+                    <div class="dossier-header">
+                        <div>
+                            <p class="sales-eyebrow">IN PRACTICE · MULESOFT CASE</p>
+                            <h2>Plasma donor registration connected to registry checks</h2>
+                            <p>A 3-tier MuleSoft integration connected plasma donor registration, PII-safe hashed identity checks, and real-time deferral registry updates—separating clinical databases from the channels using them.</p>
+                        </div>
+                        <ul class="stack-chips" aria-label="Case stack">
+                            <li class="stack-chip">MuleSoft</li>
+                            <li class="stack-chip">Salesforce Health Cloud</li>
+                            <li class="stack-chip">Oracle DMS</li>
+                            <li class="stack-chip">Data360</li>
+                        </ul>
+                    </div>
+                    <div class="sales-actions">
+                        <a class="sales-link" href="case-studies.html#detailView-mulesoft-plasma">Read the MuleSoft case</a>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <section class="sales-section sales-home-close">
             <div class="sales-wrap sales-split">
-                <h2>In practice</h2>
                 <div>
-                    <p>A MuleSoft integration connected plasma donor registration, identity checks, and registry updates. The design accounted for access to sensitive information and separated clinical systems from the applications using them.</p>
-                    <a class="sales-link" href="case-studies.html#detailView-mulesoft-plasma">Read the MuleSoft case</a>
+                    <p class="sales-eyebrow">NEXT STEP</p>
+                    <h2>Connecting clinical systems or regulated registries?</h2>
+                </div>
+                <div>
+                    <p>Share the systems, compliance constraints, and data boundaries involved. We’ll review the architecture and define a scoped first step.</p>
+                    <div class="sales-actions">
+                        <a class="btn-primary" href="contact.html?topic=integration">Discuss an integration</a>
+                    </div>
                 </div>
             </div>
         </section>

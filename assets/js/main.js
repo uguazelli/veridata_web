@@ -19,6 +19,8 @@ const translations = {
         'nav.open': 'Abrir menu',
         'nav.close': 'Fechar menu',
         'nav.menu': 'Menu do site',
+        'footer.tagline': 'Engenharia sênior em integração corporativa e IA em produção.',
+        'footer.book': 'Agendar conversa inicial',
         'footer.services': 'Serviços',
         'footer.company': 'Empresa',
         'footer.delivery': 'Como trabalhamos',
@@ -37,6 +39,8 @@ const translations = {
         'nav.open': 'Abrir menú',
         'nav.close': 'Cerrar menú',
         'nav.menu': 'Menú del sitio',
+        'footer.tagline': 'Ingeniería senior en integración empresarial e IA en producción.',
+        'footer.book': 'Agendar llamada inicial',
         'footer.services': 'Servicios',
         'footer.company': 'Empresa',
         'footer.delivery': 'Cómo trabajamos',
@@ -62,6 +66,16 @@ function translateComponent(component) {
     });
 }
 
+function setupHeaderScroll(component) {
+    const header = component.querySelector('.site-header');
+    if (!header) return;
+    const sync = () => {
+        header.classList.toggle('is-scrolled', window.scrollY > 12);
+    };
+    sync();
+    window.addEventListener('scroll', sync, { passive: true });
+}
+
 function setupNavigation(component) {
     const page = pageName(window.location.pathname);
     const integrationPages = ['odoo-integration', 'healthcare-integration'];
@@ -81,17 +95,56 @@ function setupNavigation(component) {
 
     const dialog = component.querySelector('#mobile-menu');
     const button = component.querySelector('[aria-controls="mobile-menu"]');
-    button.addEventListener('click', () => {
-        dialog.showModal();
-        button.setAttribute('aria-expanded', 'true');
+    if (dialog && button) {
+        button.addEventListener('click', () => {
+            dialog.showModal();
+            button.setAttribute('aria-expanded', 'true');
+        });
+        dialog.addEventListener('close', () => button.setAttribute('aria-expanded', 'false'));
+        dialog.addEventListener('click', event => {
+            if (event.target === dialog && event.clientX < dialog.getBoundingClientRect().left) dialog.close();
+        });
+        const desktop = window.matchMedia('(min-width: 1100px)');
+        desktop.addEventListener('change', event => {
+            if (event.matches && dialog.open) dialog.close();
+        });
+    }
+
+    setupHeaderScroll(component);
+}
+
+function setupScrollReveal() {
+    if (!('IntersectionObserver' in window)) return;
+    if (!window.matchMedia('(prefers-reduced-motion: no-preference)').matches) return;
+
+    const elements = Array.from(document.querySelectorAll('[data-reveal]'));
+    if (!elements.length) return;
+
+    const reveal = el => {
+        el.dataset.reveal = 'visible';
+        el.classList.add('is-visible');
+    };
+
+    document.documentElement.classList.add('js-reveal', 'has-reveal');
+
+    const observer = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+            if (!entry.isIntersecting) return;
+            reveal(entry.target);
+            observer.unobserve(entry.target);
+        });
+    }, {
+        rootMargin: '0px 0px -32px 0px',
+        threshold: 0.04
     });
-    dialog.addEventListener('close', () => button.setAttribute('aria-expanded', 'false'));
-    dialog.addEventListener('click', event => {
-        if (event.target === dialog && event.clientX < dialog.getBoundingClientRect().left) dialog.close();
-    });
-    const desktop = window.matchMedia('(min-width: 1100px)');
-    desktop.addEventListener('change', event => {
-        if (event.matches && dialog.open) dialog.close();
+
+    elements.forEach(el => {
+        const rect = el.getBoundingClientRect();
+        if (rect.top < window.innerHeight * 0.96) {
+            reveal(el);
+        } else {
+            observer.observe(el);
+        }
     });
 }
 
@@ -117,4 +170,5 @@ document.addEventListener('DOMContentLoaded', () => {
     if (window.enableLanguageRedirect) return;
     loadComponent('header-placeholder', 'components/header.html');
     loadComponent('footer-placeholder', 'components/footer.html');
+    setupScrollReveal();
 });

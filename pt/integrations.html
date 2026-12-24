@@ -28,9 +28,9 @@
     <meta name="twitter:image" content="https://veridatapro.com/assets/images/og-veridata-pro.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;700&amp;display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;family=Public+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
     <link rel="stylesheet" href="../assets/css/styles.css">
-    <link rel="stylesheet" href="../assets/css/sales.css?v=7fc5617">
+    <link rel="stylesheet" href="../assets/css/sales.css?v=002a">
     <link rel="icon" href="../assets/images/favicon.ico">
     <script type="application/ld+json">
     {
@@ -64,50 +64,107 @@
 <body>
     <div id="header-placeholder"></div>
     <main class="sales-main">
-        <section class="sales-intro">
+        <section class="sales-home-intro">
             <div class="sales-wrap">
-                <h1>Integração Corporativa e Automação</h1>
-                <p class="sales-lede">Conecte ERP, CRM, comércio e sistemas em nuvem com uma arquitetura orientada a APIs (API-led) resiliente. Substitua scripts ponto a ponto frágeis, atue para destravar uma implantação parada e estabeleça responsabilidade operacional clara.</p>
-                <div class="sales-actions"><a class="btn-primary" href="contact.html?topic=integration">Fale sobre uma integração</a></div>
+                <div class="hero-stage">
+                    <div class="sales-home-copy">
+                        <p class="sales-eyebrow">02 / INTEGRAÇÃO CORPORATIVA</p>
+                        <h1>Integração Corporativa e Automação</h1>
+                        <p class="sales-lede">Conecte ERP, CRM, comércio e sistemas em nuvem com uma arquitetura orientada a APIs (API-led) resiliente. Substitua scripts ponto a ponto frágeis, atue para destravar uma implantação parada e estabeleça responsabilidade operacional clara.</p>
+                        <div class="sales-actions">
+                            <a class="btn-primary" href="contact.html?topic=integration">Fale sobre uma integração</a>
+                            <a class="sales-link" href="case-studies.html">Ver casos de arquitetura</a>
+                        </div>
+                    </div>
+                    <div class="hero-media-frame">
+                        <img src="../assets/images/integration-topology-visual.webp"
+                            width="1120" height="700" fetchpriority="high" decoding="async"
+                            alt="Topologia de integração corporativa em 3 camadas conectando MuleSoft, SAP CPI e barramentos de eventos na AWS">
+                        <div class="telemetry-overlay" aria-label="Plataformas de integração">
+                            <span class="telemetry-row"><strong>PLATAFORMAS</strong> MuleSoft · SAP CPI · AWS</span>
+                            <span class="telemetry-row"><strong>PADRÃO</strong> API-Led · Orientado a Eventos</span>
+                        </div>
+                    </div>
+                </div>
             </div>
         </section>
+
+        <section class="sales-section sales-soft">
+            <div class="sales-wrap">
+                <div class="blueprint-panel" data-reveal>
+                    <div class="blueprint-head">
+                        <span class="sales-eyebrow">TOPOLOGIA DE REFERÊNCIA</span>
+                        <span class="stack-chip">API-LED E EVENTOS</span>
+                    </div>
+                    <div class="blueprint-flow">
+                        <div class="blueprint-node">
+                            <span>CAMADA DE EXPERIÊNCIA</span>
+                            <strong>Canais e Portais</strong>
+                            <p>Apps web, mobile, comércio e parceiros com contratos versionados</p>
+                        </div>
+                        <span class="blueprint-arrow" aria-hidden="true">→</span>
+                        <div class="blueprint-node is-accent">
+                            <span>PROCESSO E EVENTOS</span>
+                            <strong>MuleSoft · SAP CPI · AWS</strong>
+                            <p>Orquestração, filas SQS/EventBridge, retentativas e idempotência</p>
+                        </div>
+                        <span class="blueprint-arrow" aria-hidden="true">→</span>
+                        <div class="blueprint-node">
+                            <span>CAMADA DE SISTEMA</span>
+                            <strong>ERP, CRM e Legados</strong>
+                            <p>Acesso isolado a SAP, Salesforce, Oracle e bancos gerenciados</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
         <section class="sales-section">
             <div class="sales-wrap">
+                <p class="sales-eyebrow">PLATAFORMAS PRINCIPAIS</p>
                 <h2>MuleSoft, SAP CPI e AWS</h2>
-                <div class="sales-rows">
-                    <article class="sales-row">
+                <div class="engagement-grid">
+                    <article class="engagement-card" data-reveal>
+                        <span class="engagement-meta">01 · MULESOFT</span>
                         <h3>MuleSoft</h3>
-                        <div><p>Desenhe, construa ou recupere APIs de Experiência, Processo e Sistema com arquitetura orientada a APIs (API-led), conectando comércio, financeiro, CRM e sistemas centrais — com rastreabilidade, regras de retentativa e recuperação de transações.</p></div>
+                        <p>Desenhe, construa ou recupere APIs de Experiência, Processo e Sistema com arquitetura orientada a APIs (API-led), conectando comércio, financeiro, CRM e sistemas centrais — com rastreabilidade, regras de retentativa e recuperação de transações.</p>
                     </article>
-                    <article class="sales-row">
+                    <article class="engagement-card" data-reveal>
+                        <span class="engagement-meta">02 · SAP CPI</span>
                         <h3>SAP CPI</h3>
-                        <div><p>Construa e estabilize fluxos de integração entre o SAP e os sistemas ao redor de pedidos, faturamento e operações, expondo exceções de forma clara para revisão operacional em vez de falhar em silêncio.</p></div>
+                        <p>Construa e estabilize fluxos de integração entre o SAP e os sistemas ao redor de pedidos, faturamento e operações, expondo exceções de forma clara para revisão operacional em vez de falhar em silêncio.</p>
                     </article>
-                    <article class="sales-row">
+                    <article class="engagement-card" data-reveal>
+                        <span class="engagement-meta">03 · AWS CLOUD</span>
                         <h3>AWS e integração em nuvem</h3>
-                        <div><p>Projete pipelines serverless orientados a eventos com API Gateway, Lambda, EventBridge, SQS e bancos de dados gerenciados para coordenação de sistemas de alta confiabilidade e cargas assíncronas.</p></div>
+                        <p>Projete pipelines serverless orientados a eventos com API Gateway, Lambda, EventBridge, SQS e bancos de dados gerenciados para coordenação de sistemas de alta confiabilidade e cargas assíncronas.</p>
                     </article>
                 </div>
             </div>
         </section>
+
         <section class="sales-section sales-soft">
             <div class="sales-wrap">
+                <p class="sales-eyebrow">PRÁTICAS ESPECIALIZADAS</p>
                 <h2>Integrações especializadas de ERP e setor</h2>
-                <div class="sales-rows">
-                    <article class="sales-row">
+                <div class="capability-grid">
+                    <div class="capability-card" data-reveal>
+                        <span class="capability-index">SETOR REGULADO</span>
                         <h3>Sistemas de saúde</h3>
-                        <div>
-                            <p>Conecte sistemas clínicos e registros onde identificação, rastreabilidade e controle de acesso são críticos. Veja como uma integração MuleSoft coordenou cadastros e consultas a registros de doadores de plasma.</p>
-                            <div class="sales-actions"><a class="sales-link" href="healthcare-integration.html">Veja a integração de sistemas de saúde</a><a class="sales-link" href="case-studies.html#detailView-mulesoft-plasma">Leia o caso MuleSoft</a></div>
+                        <p>Conecte sistemas clínicos e registros onde identificação, rastreabilidade e controle de acesso são críticos. Veja como uma integração MuleSoft coordenou cadastros e consultas a registros de doadores de plasma.</p>
+                        <div class="sales-actions">
+                            <a class="sales-link" href="healthcare-integration.html">Veja a integração de sistemas de saúde</a>
+                            <a class="sales-link" href="case-studies.html#detailView-mulesoft-plasma">Leia o caso MuleSoft</a>
                         </div>
-                    </article>
-                    <article class="sales-row">
+                    </div>
+                    <div class="capability-card" data-reveal>
+                        <span class="capability-index">INTEGRAÇÃO DE ERP</span>
                         <h3>Integração Odoo</h3>
-                        <div>
-                            <p>Já opera com Odoo? Construímos camadas externas de integração limpas para e-commerce, expedição e financeiro, sem customizações frágeis no núcleo do Odoo.</p>
-                            <div class="sales-actions"><a class="sales-link" href="odoo-integration.html">Explore a integração Odoo</a></div>
+                        <p>Já opera com Odoo? Construímos camadas externas de integração limpas para e-commerce, expedição e financeiro, sem customizações frágeis no núcleo do Odoo.</p>
+                        <div class="sales-actions">
+                            <a class="sales-link" href="odoo-integration.html">Explore a integração Odoo</a>
                         </div>
-                    </article>
+                    </div>
                 </div>
             </div>
         </section>
