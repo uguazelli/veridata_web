@@ -32,410 +32,291 @@
     <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
     <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;family=Public+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet" />
     <link href="../assets/css/styles.css" rel="stylesheet">
-    <link href="../assets/css/case-studies.css" rel="stylesheet">
+    <link href="../assets/css/case-studies.css?v=004a" rel="stylesheet">
     <link rel="stylesheet" href="../assets/css/sales.css?v=003a">
     <link rel="icon" type="image/x-icon" href="../assets/images/favicon.ico">
 </head>
 <body>
     <div id="header-placeholder"></div>
     <main class="sales-main">
-        <section class="sales-intro">
-            <div class="sales-wrap">
-                <div>
-                    <p class="sales-eyebrow">PROVA DE ARQUITETURA · SISTEMAS EM PRODUÇÃO</p>
-                    <h1>Casos de Arquitetura</h1>
+        <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" width="0" height="0" class="flow-library">
+<defs>
+<linearGradient id="silver" x2="1" y2=".4"><stop stop-color="#819dac"/><stop offset=".32" stop-color="#f7ffff"/><stop offset=".7" stop-color="#b9cbd2"/><stop offset="1" stop-color="#819daa"/></linearGradient>
+<linearGradient id="metal"><stop stop-color="#304756"/><stop offset=".49" stop-color="#718b96"/><stop offset=".5" stop-color="#203441"/><stop offset="1" stop-color="#45606c"/></linearGradient>
+<linearGradient id="glass" x2="1" y2="1"><stop stop-color="#46e5d4"/><stop offset="1" stop-color="#025356"/></linearGradient>
+<g id="vd-base">
+<path d="M-60 0v14l60 30 60-30V0" fill="url(#metal)" stroke="#7695a2"/>
+<path d="M-60 8L0 38 60 8" fill="none" stroke="#45e6cd" stroke-width="2"/>
+<path d="M-60 0L0-30 60 0 0 30Z" fill="url(#silver)" stroke="#fff"/>
+<path d="M-48 0L0-24 48 0 0 24Z" fill="#142e3c"/>
+</g>
+<g id="vd-layer"><path d="M-41 0v10L0 30 41 10V0" fill="url(#metal)" stroke="#88adbb"/><path d="M-41 0L0-20 41 0 0 20Z" fill="url(#silver)"/><path d="M-32 0L0-16 32 0 0 16Z" fill="url(#glass)"/><path d="M-34 9l12 6" stroke="#86fff2" stroke-width="3"/></g>
+<g id="vd-core"><use href="#vd-base"/><use href="#vd-layer" y="-11"/><use href="#vd-layer" y="-29"/><use href="#vd-layer" y="-47"/><path d="M-15-47L0-55 15-47 0-39Z" fill="#d4fffa"/></g>
+<g id="vd-disk"><path d="M-32 0v14a32 14 0 0 0 64 0V0" fill="url(#silver)"/><ellipse rx="32" ry="14" fill="#13595c" stroke="#70ffea" stroke-width="2"/></g>
+<g id="vd-db"><use href="#vd-base"/><use href="#vd-disk" y="-14"/><use href="#vd-disk" y="-33"/><use href="#vd-disk" y="-52"/><ellipse cy="-52" rx="25" ry="10" fill="url(#glass)"/></g>
+<g id="vd-screen"><use href="#vd-base"/><path d="M-36-73l8-4 69 34v49l-8 5" fill="url(#metal)" stroke="#cde3e7"/><g transform="translate(-36 -73) skewY(26)"><rect width="70" height="52" rx="4" fill="#102332" stroke="url(#silver)" stroke-width="4"/><circle cx="18" cy="19" r="7" fill="#65e9db"/><path d="M7 37q11-21 22 0" fill="#65e9db"/><path d="M36 15h25M36 24h18M36 33h22" stroke="#b8e6ed" stroke-width="3"/></g></g>
+<g id="vd-check"><use href="#vd-base"/><g transform="skewY(-14)"><path d="M0-70L36-57Q38-8 0 10Q-38-8-36-57Z" fill="url(#glass)" stroke="url(#silver)" stroke-width="6"/><path d="M-17-32L-4-19 19-44" stroke="white" fill="none" stroke-width="6"/></g></g>
+<g id="vd-queue"><use href="#vd-base"/><g transform="skewY(26)"><rect x="-14" y="-64" width="56" height="43" rx="4" fill="#507b87" stroke="white"/><rect x="-26" y="-52" width="56" height="43" rx="4" fill="url(#silver)"/><rect x="-38" y="-40" width="56" height="43" rx="4" fill="url(#glass)" stroke="#c2fff5"/><path d="M-30-29H9M-30-20H3M-30-11H-10" stroke="white" stroke-width="3"/></g></g>
+<g id="vd-lambda"><use href="#vd-base"/><use href="#vd-layer" y="-10"/><path d="M-22-66H-6L20-9H32M-11-49L-33-9" fill="none" stroke="url(#silver)" stroke-width="13" stroke-linejoin="round"/><path d="M-25-69H-8L18-12H30M-13-52L-35-12" fill="none" stroke="#66edda" stroke-width="5"/></g>
+<g id="vd-router"><use href="#vd-base"/><g fill="url(#glass)" stroke="url(#silver)" stroke-width="6"><path d="M-37-21H-9L18-48H37M-9-21L18 0H37" fill="none"/><circle cx="-37" cy="-21" r="10"/><circle cx="-9" cy="-21" r="9"/><circle cx="37" cy="-48" r="11"/><circle cx="37" r="11"/></g></g>
+</defs></svg>
+        <header class="cs-intro sales-wrap">
+            <div><p class="sales-eyebrow">Estudos de caso</p>
+            <h1>Sistemas em produção</h1></div>
+            <nav aria-label="Visão geral">
+                <a href="#detailView-mulesoft-plasma"><small>01</small>Triagem de doadores<em>MuleSoft</em><span aria-hidden="true">↘</span></a>
+                <a href="#detailView-interior-logistics"><small>02</small>ERP serverless<em>AWS</em><span aria-hidden="true">↘</span></a>
+                <a href="#detailView-chatwoot-crm"><small>03</small>Sincronização de CRMs<em>n8n</em><span aria-hidden="true">↘</span></a>
+            </nav>
+        </header>
+
+        <section class="cs-story" id="detailView-mulesoft-plasma">
+          <div class="sales-wrap">
+            <div class="cs-spread">
+              <div class="cs-copy">
+                <p class="sales-eyebrow">CASO 01 · SAÚDE REGULADA · MULESOFT</p>
+                <h2>Verificação de doadores no cadastro</h2>
+                <p class="cs-result">Quando um doador de plasma ficava inapto, as mensagens promocionais paravam em menos de um segundo. A equipe podia conferir o cadastro sem armazenar o SSN completo na integração.</p>
+                <ul class="cs-stack"><li>MuleSoft 3-Tier</li><li>Salesforce Health Cloud</li><li>Oracle DMS</li><li>Data360</li><li>Amazon SES</li></ul>
+              </div>
+              <figure class="flow" aria-label="Triagem de doadores">
+                <div class="flow-map">
+                  <svg viewBox="0 0 600 410" aria-hidden="true">
+                    <g data-route="1">
+                      <path d="M94 215L300 113" class="rail"/>
+                      <path d="M94 215L300 113" pathLength="100" class="signal"/>
+                      <path transform="translate(197 164) rotate(-26)" d="M-8-8L9 0-8 8Z" fill="#91eadd"/>
+                    </g>
+                    <g data-route="2">
+                      <path d="M300 113L506 215" class="rail"/>
+                      <path d="M300 113L506 215" pathLength="100" class="signal"/>
+                      <path transform="translate(403 164) rotate(26)" d="M-8-8L9 0-8 8Z" fill="#91eadd"/>
+                    </g>
+                    <g data-route="3">
+                      <path d="M506 215L300 317" class="rail"/>
+                      <path d="M506 215L300 317" pathLength="100" class="signal"/>
+                      <path transform="translate(403 266) rotate(153)" d="M-8-8L9 0-8 8Z" fill="#91eadd"/>
+                    </g>
+                    <use href="#vd-screen" x="94" y="215" data-node="0"/>
+                    <use href="#vd-core" x="300" y="113" data-node="1"/>
+                    <use href="#vd-db" x="506" y="215" data-node="2"/>
+                    <use href="#vd-check" x="300" y="317" data-node="3"/>
+                  </svg>
+                  <span class="flow-label l0">Health Cloud</span>
+                  <span class="flow-label l1">MuleSoft</span>
+                  <span class="flow-label l2">Oracle DMS</span>
+                  <span class="flow-label l3">Data360</span>
                 </div>
-                <p class="sales-lede">Veja o problema, o que entrou em produção e as decisões de engenharia de cada projeto.</p>
+                <figcaption data-play="Reproduzir" data-pause="Pausar" data-replay="Repetir">
+                  <ol>
+                    <li>O Health Cloud ou o app envia o cadastro à API de Experiência.</li>
+                    <li>A API de Processo coordena a verificação pela API de Sistema do DMS.</li>
+                    <li>O Oracle DMS fornece o registro do doador.</li>
+                    <li>O Data360 compara os dados usando hashes de parte do SSN. Um evento separado de inaptidão interrompe as campanhas.</li>
+                  </ol>
+                </figcaption>
+              </figure>
             </div>
-        </section>
-        <nav class="sales-wrap case-index" aria-label="Visão geral">
-            <a class="sales-link" href="#detailView-mulesoft-plasma">01 · Cadastro de doadores de plasma (MuleSoft)</a>
-            <a class="sales-link" href="#detailView-interior-logistics">02 · Coordenação serverless de ERP (AWS)</a>
-            <a class="sales-link" href="#detailView-chatwoot-crm">03 · Sincronização multi-tenant de CRMs</a>
-        </nav>
-
-        <section class="sales-section" id="detailView-mulesoft-plasma">
-            <div class="sales-wrap">
-                <article class="proof-dossier" data-reveal>
-                    <div class="dossier-header">
-                        <div>
-                            <p class="sales-eyebrow">CASO 01 · SAÚDE REGULADA · MULESOFT</p>
-                            <h2>Cadastro de doadores de plasma conectado aos registros clínicos</h2>
-                        </div>
-                        <ul class="stack-chips" aria-label="Tecnologias utilizadas">
-                            <li class="stack-chip">MuleSoft 3-Tier</li>
-                            <li class="stack-chip">Salesforce Health Cloud</li>
-                            <li class="stack-chip">Oracle DMS</li>
-                            <li class="stack-chip">Data360</li>
-                            <li class="stack-chip">Amazon SES</li>
-                        </ul>
-                    </div>
-                    <p>O projeto precisava identificar doadores entre sistemas clínicos. A arquitetura MuleSoft conectou o cadastro, a verificação de identidade e as atualizações de impedimentos, com controle de acesso a dados sensíveis.</p>
-                    <div class="dossier-grid">
-                        <div class="dossier-col">
-                            <h3>Desafio</h3>
-                            <p>Validar identidade de doadores contra registros médicos de inaptidão sem trafegar ou armazenar números de SSN completos em aplicativos móveis.</p>
-                        </div>
-                        <div class="dossier-col">
-                            <h3>Arquitetura</h3>
-                            <p>MuleSoft em 3 camadas (Experiência, Processo e Sistema) integrando Salesforce Health Cloud, Mobile App, Oracle DMS, Data360 e Amazon SES com listener de eventos.</p>
-                        </div>
-                        <div class="dossier-col">
-                            <h3>Resultado</h3>
-                            <p>100% de conformidade com HIPAA na resolução de identidade por hash e suspensão de campanhas em menos de 1 segundo após bloqueio médico.</p>
-                        </div>
-                    </div>
-                    <details class="case-architecture">
-                        <summary>Veja a arquitetura e as decisões</summary>
-                        <div class="diagram-wrap whiteboard-bg" style="overflow-x: auto; display: flex; flex-direction: column; align-items: center;">
-                            <h3 style="font-size: 1.25rem; font-weight: 700; margin-bottom: 2rem; align-self: flex-start; color: var(--ink);">Esquema Arquitetural</h3>
-                            <div class="mermaid" style="width: 100%; max-width: 800px;">
-                              graph TD
-                                  classDef orange fill:#fff,stroke:#ff9900,stroke-width:2px;
-                                  classDef blue fill:#fff,stroke:#00a1e0,stroke-width:2px;
-                                  classDef purple fill:#fff,stroke:#9933ff,stroke-width:2px;
-                                  classDef red fill:#fff,stroke:#ff3366,stroke-width:2px;
-                                  classDef green fill:#fff,stroke:#24b07c,stroke-width:2px;
-                                  classDef grey fill:#fff,stroke:#7f8c8d,stroke-width:2px;
-
-                                  subgraph Experience Layer
-                                      SFHC["<img src='https://img.icons8.com/color/48/salesforce.png' width='36' height='36'/><br/><b>Salesforce Health Cloud</b>"]
-                                      MobileApp["<img src='https://img.icons8.com/color/48/iphone.png' width='36' height='36'/><br/><b>Mobile App (DAPP)</b>"]
-                                      ExpAPI["<img src='https://img.icons8.com/color/48/flow-chart.png' width='36' height='36'/><br/><b>Donor Experience API</b>"]
-
-                                      SFHC --> ExpAPI
-                                      MobileApp --> ExpAPI
-                                  end
-
-                                  subgraph Process Layer
-                                      ProcAPI["<img src='https://img.icons8.com/color/48/flow-chart.png' width='36' height='36'/><br/><b>Donor Process API</b>"]
-                                      ExpAPI --> ProcAPI
-                                  end
-
-                                  subgraph System Layer
-                                      SFHCSys["<img src='https://img.icons8.com/color/48/flow-chart.png' width='36' height='36'/><br/><b>SFHC System API</b>"]
-                                      DMSSys["<img src='https://img.icons8.com/color/48/flow-chart.png' width='36' height='36'/><br/><b>DMS Database SAPI</b>"]
-                                      MobileSys["<img src='https://img.icons8.com/color/48/flow-chart.png' width='36' height='36'/><br/><b>Mobile System API</b>"]
-                                      EmailSys["<img src='https://img.icons8.com/color/48/flow-chart.png' width='36' height='36'/><br/><b>Email System API</b>"]
-
-                                      ProcAPI --> SFHCSys
-                                      ProcAPI --> DMSSys
-                                      ProcAPI --> MobileSys
-                                      ProcAPI --> EmailSys
-                                  end
-
-                                  subgraph Data & Identity Engines
-                                      SalesforceHC[(Salesforce HC DB)]
-                                      OracleDMS[(Oracle DB: Donor DMS)]
-                                      Data36["<img src='https://img.icons8.com/color/48/fingerprint.png' width='36' height='36'/><br/><b>Data360 Identity Engine</b>"]
-                                      AmazonSES["<img src='https://raw.githubusercontent.com/awslabs/aws-icons-for-plantuml/main/dist/BusinessApplications/SimpleEmailService.png' width='36' height='36'/><br/><b>Amazon SES</b>"]
-
-                                      SFHCSys --> SalesforceHC
-                                      DMSSys --> OracleDMS
-                                      OracleDMS --> Data36
-                                      EmailSys --> AmazonSES
-                                  end
-
-                                  %% Classes
-                                  class SFHC,MobileApp,SalesforceHC blue;
-                                  class ExpAPI,ProcAPI,SFHCSys,DMSSys,MobileSys,EmailSys orange;
-                                  class OracleDMS,Data36 purple;
-                                  class AmazonSES green;
-                            </div>
-                        </div>
-
-                        <h3 class="section-title" style="margin-top: 2.5rem; margin-bottom: 1.5rem;">Dilemas Técnicos &amp; Soluções</h3>
-                        <div class="sticky-notes-container">
-                            <div class="sticky-note">
-                                <h4 class="sticky-note-title">Conformidade nos EUA &amp; Resolução de Identidade</h4>
-                                <p><strong>Dilema:</strong> A regulamentação nos EUA exige a validação rigorosa da identidade do doador contra registros médicos de inaptidão (deferral). Porém, leis de privacidade e políticas internas proíbem o armazenamento de números de previdência social (SSN) completos em aplicativos móveis.</p>
+            <div class="cs-context">
+              <div><h3>Desafio</h3><p>Validar identidade de doadores contra registros médicos de inaptidão sem trafegar ou armazenar números de SSN completos em aplicativos móveis.</p></div>
+              <div><h3>Arquitetura</h3><p>MuleSoft em 3 camadas (Experiência, Processo e Sistema) integrando Salesforce Health Cloud, Mobile App, Oracle DMS, Data360 e Amazon SES com listener de eventos.</p></div>
+            </div>
+            <div class="cs-notes">
+              <h3>Decisões de engenharia</h3>
+              <div>
+                <details><summary>Conformidade nos EUA &amp; Resolução de Identidade</summary>
+                  <p><strong>Dilema:</strong> A regulamentação nos EUA exige a validação rigorosa da identidade do doador contra registros médicos de inaptidão (deferral). Porém, leis de privacidade e políticas internas proíbem o armazenamento de números de previdência social (SSN) completos em aplicativos móveis.</p>
                                 <p><strong>Decisão:</strong> Desenvolvemos um fluxo de resolução de identidade usando o DMS System API e o motor Data360. A pesquisa combina Primeiro Nome, Último Nome, Data de Nascimento (DOB) e apenas os últimos 4 ou 5 dígitos do SSN (como hashes criptografados de via única).</p>
-                                <div class="sticky-note-solution"><strong>Solução:</strong> Garante 100% de conformidade com HIPAA, identificando duplicatas de forma precisa, sem trafegar ou persistir PIIs confidenciais.</div>
-                            </div>
-
-                            <div class="sticky-note">
-                                <h4 class="sticky-note-title">Arquitetura MuleSoft de 3 Camadas</h4>
-                                <p><strong>Dilema:</strong> Conectar diretamente o Salesforce Health Cloud, o aplicativo mobile e o banco Oracle DMS cria acoplamento excessivo, travando alterações de banco e dificultando a inclusão de novos canais.</p>
+                                <p><strong>Solução:</strong> Garante 100% de conformidade com HIPAA, identificando duplicatas de forma precisa, sem trafegar ou persistir PIIs confidenciais.</p>
+                </details>
+                <details><summary>Arquitetura MuleSoft de 3 Camadas</summary>
+                  <p><strong>Dilema:</strong> Conectar diretamente o Salesforce Health Cloud, o aplicativo mobile e o banco Oracle DMS cria acoplamento excessivo, travando alterações de banco e dificultando a inclusão de novos canais.</p>
                                 <p><strong>Decisão:</strong> Adotamos o modelo de 3 camadas da MuleSoft: APIs de Experiência (dedicadas à interface do usuário), APIs de Processo (para orquestrar lógicas de negócio) e APIs de Sistema (adaptadores seguros de banco de dados).</p>
-                                <div class="sticky-note-solution"><strong>Solução:</strong> Backend totalmente desacoplado. Mudanças estruturais na tabela do banco Oracle podem ser feitas sob a dms-sys-api sem impactar o código do app móvel.</div>
-                            </div>
-
-                            <div class="sticky-note">
-                                <h4 class="sticky-note-title">Bloqueio Imediato de Campanhas por Eventos de Inaptidão</h4>
-                                <p><strong>Dilema:</strong> Se um doador é considerado inapto fisicamente em uma coleta (DMS DB), as mensagens promocionais e de agendamento devem parar no mesmo instante para evitar infrações de compliance. O uso de jobs em lote diários deixa uma janela de exposição crítica aberta.</p>
+                                <p><strong>Solução:</strong> Backend totalmente desacoplado. Mudanças estruturais na tabela do banco Oracle podem ser feitas sob a dms-sys-api sem impactar o código do app móvel.</p>
+                </details>
+                <details><summary>Bloqueio Imediato de Campanhas por Eventos de Inaptidão</summary>
+                  <p><strong>Dilema:</strong> Se um doador é considerado inapto fisicamente em uma coleta (DMS DB), as mensagens promocionais e de agendamento devem parar no mesmo instante para evitar infrações de compliance. O uso de jobs em lote diários deixa uma janela de exposição crítica aberta.</p>
                                 <p><strong>Decisão:</strong> Implementamos um fluxo de eventos assíncronos (Event Listener). Quando um registro de inaptidão médica é inserido no Oracle DMS, um evento em fila é disparado instantaneamente, acionando a API de Processo para atualizar o Salesforce Health Cloud e Marketing Cloud de forma síncrona.</p>
-                                <div class="sticky-note-solution"><strong>Solução:</strong> Mensagens promocionais são suspensas em menos de 1 segundo após o bloqueio médico no centro físico, mitigando riscos legais.</div>
-                            </div>
-                        </div>
-                    </details>
-                </article>
+                                <p><strong>Solução:</strong> Mensagens promocionais são suspensas em menos de 1 segundo após o bloqueio médico no centro físico, mitigando riscos legais.</p>
+                </details>
+              </div>
             </div>
+          </div>
         </section>
 
-        <section class="sales-section sales-soft" id="detailView-interior-logistics">
-            <div class="sales-wrap">
-                <article class="proof-dossier" data-reveal>
-                    <div class="dossier-header">
-                        <div>
-                            <p class="sales-eyebrow">CASO 02 · ARQUITETURA SERVERLESS · AWS</p>
-                            <h2>Coordenação serverless de ERP orientada a eventos na AWS</h2>
-                        </div>
-                        <ul class="stack-chips" aria-label="Tecnologias utilizadas">
-                            <li class="stack-chip">AWS Lambda (Hono)</li>
-                            <li class="stack-chip">API Gateway</li>
-                            <li class="stack-chip">RDS Proxy</li>
-                            <li class="stack-chip">Aurora v2</li>
-                            <li class="stack-chip">EventBridge &amp; SQS</li>
-                        </ul>
-                    </div>
-                    <p>Operações com múltiplas partes precisavam de um único sistema para coordenar clientes, fornecedores e entregas. A arquitetura combinou API Gateway, Lambda, RDS Proxy, Aurora Serverless v2 e EventBridge/SQS para isolar permissões, gerenciar o pool de conexões e desacoplar cargas assíncronas.</p>
-                    <div class="dossier-grid">
-                        <div class="dossier-col">
-                            <h3>Desafio</h3>
-                            <p>Evitar cold starts lentos, esgotamento de conexões no PostgreSQL, permissões rígidas multi-tenant e timeouts em tarefas pesadas de geração de documentos.</p>
-                        </div>
-                        <div class="dossier-col">
-                            <h3>Arquitetura</h3>
-                            <p>Hono sobre AWS Lambda, Cognito para AuthN com RBAC no PostgreSQL, RDS Proxy sobre Aurora Serverless v2 e workers assíncronos via EventBridge + SQS.</p>
-                        </div>
-                        <div class="dossier-col">
-                            <h3>Resultado</h3>
-                            <p>Partidas a frio abaixo de 150ms, pool de conexões estável sob pico e redução de mais de 60% nos custos operacionais do banco com escala a 0,5 ACUs.</p>
-                        </div>
-                    </div>
-                    <details class="case-architecture">
-                        <summary>Veja a arquitetura e as decisões</summary>
-                        <div class="diagram-wrap whiteboard-bg" style="overflow-x: auto; display: flex; flex-direction: column; align-items: center;">
-                            <h3 style="font-size: 1.25rem; font-weight: 700; margin-bottom: 2rem; align-self: flex-start; color: var(--ink);">Esquema Arquitetural</h3>
-                            <div class="mermaid" style="width: 100%; max-width: 800px;">
-                              graph TD
-                                  %% Define classes
-                                  classDef orange fill:#fff,stroke:#ff9900,stroke-width:2px;
-                                  classDef blue fill:#fff,stroke:#00a1e0,stroke-width:2px;
-                                  classDef purple fill:#fff,stroke:#9933ff,stroke-width:2px;
-                                  classDef red fill:#fff,stroke:#ff3366,stroke-width:2px;
-                                  classDef green fill:#fff,stroke:#24b07c,stroke-width:2px;
-                                  classDef grey fill:#fff,stroke:#7f8c8d,stroke-width:2px;
-
-                                  User["<img src='https://img.icons8.com/color/48/user.png' width='36' height='36'/><br/><b>Usuários</b>"]
-                                  Route53["<img src='https://raw.githubusercontent.com/awslabs/aws-icons-for-plantuml/main/dist/NetworkingContentDelivery/Route53.png' width='36' height='36'/><br/><b>Route 53</b>"]
-                                  Amplify["<img src='https://raw.githubusercontent.com/awslabs/aws-icons-for-plantuml/main/dist/FrontEndWebMobile/Amplify.png' width='36' height='36'/><br/><b>Amplify (React)</b>"]
-                                  APIGW["<img src='https://raw.githubusercontent.com/awslabs/aws-icons-for-plantuml/main/dist/NetworkingContentDelivery/APIGateway.png' width='36' height='36'/><br/><b>API Gateway</b>"]
-
-                                  User -->|HTTPS| Route53
-                                  Route53 --> Amplify
-                                  User -->|Requisições API| APIGW
-
-                                  subgraph VPC [VPC - Isolamento de Sub-rede Privada]
-                                      Cognito["<img src='https://raw.githubusercontent.com/awslabs/aws-icons-for-plantuml/main/dist/SecurityIdentityCompliance/Cognito.png' width='36' height='36'/><br/><b>Cognito (AuthN)</b>"]
-                                      LambdaCore["<img src='https://raw.githubusercontent.com/awslabs/aws-icons-for-plantuml/main/dist/Compute/Lambda.png' width='36' height='36'/><br/><b>Core Lambda (Hono)</b>"]
-                                      Secrets["<img src='https://raw.githubusercontent.com/awslabs/aws-icons-for-plantuml/main/dist/SecurityIdentityCompliance/SecretsManager.png' width='36' height='36'/><br/><b>Secrets Manager</b>"]
-                                      RDSProxy["<img src='https://raw.githubusercontent.com/awslabs/aws-icons-for-plantuml/main/dist/Database/RDS.png' width='36' height='36'/><br/><b>RDS Proxy</b>"]
-                                      Aurora["<img src='https://raw.githubusercontent.com/awslabs/aws-icons-for-plantuml/main/dist/Database/Aurora.png' width='36' height='36'/><br/><b>Aurora Postgres v2</b>"]
-
-                                      EventBridge["<img src='https://raw.githubusercontent.com/awslabs/aws-icons-for-plantuml/main/dist/ApplicationIntegration/EventBridge.png' width='36' height='36'/><br/><b>EventBridge</b>"]
-                                      SQS["<img src='https://raw.githubusercontent.com/awslabs/aws-icons-for-plantuml/main/dist/ApplicationIntegration/SimpleQueueService.png' width='36' height='36'/><br/><b>Fila SQS</b>"]
-                                      LambdaWorker["<img src='https://raw.githubusercontent.com/awslabs/aws-icons-for-plantuml/main/dist/Compute/Lambda.png' width='36' height='36'/><br/><b>Worker Lambda</b>"]
-                                      S3["<img src='https://raw.githubusercontent.com/awslabs/aws-icons-for-plantuml/main/dist/Storage/SimpleStorageService.png' width='36' height='36'/><br/><b>S3 (PDFs e Catálogos)</b>"]
-                                      SNS["<img src='https://raw.githubusercontent.com/awslabs/aws-icons-for-plantuml/main/dist/ApplicationIntegration/SimpleNotificationService.png' width='36' height='36'/><br/><b>SNS</b>"]
-                                      SES["<img src='https://raw.githubusercontent.com/awslabs/aws-icons-for-plantuml/main/dist/BusinessApplications/SimpleEmailService.png' width='36' height='36'/><br/><b>SES (Email)</b>"]
-
-                                      APIGW -->|Autenticar| Cognito
-                                      APIGW -->|Roteamento| LambdaCore
-                                      LambdaCore --> Secrets
-                                      LambdaCore --> RDSProxy
-                                      RDSProxy --> Aurora
-                                      LambdaCore -->|Evento de Tarefa Pesada| EventBridge
-                                      EventBridge --> SQS
-                                      SQS --> LambdaWorker
-                                      LambdaWorker --> S3
-                                      LambdaWorker --> SNS
-                                      SNS --> SES
-                                  end
-
-                                  %% Assign classes
-                                  class Route53,Amplify,APIGW blue;
-                                  class Cognito,Secrets,SES red;
-                                  class LambdaCore,LambdaWorker orange;
-                                  class RDSProxy,Aurora purple;
-                                  class EventBridge,SQS,S3,SNS green;
-                            </div>
-                        </div>
-
-                        <h3 class="section-title" style="margin-top: 2.5rem; margin-bottom: 1.5rem;">Dilemas Técnicos &amp; Soluções</h3>
-                        <div class="sticky-notes-container">
-                            <div class="sticky-note">
-                                <h4 class="sticky-note-title">Latência Serverless (Hono vs. NestJS)</h4>
-                                <p><strong>Dilema:</strong> A especificação inicial propunha NestJS no AWS Lambda. Embora o NestJS forneça uma estrutura organizacional corporativa limpa, seu pesado contêiner de injeção de dependência leva a latências de partida a frio (cold start) de 1.5 a 3 segundos. Para uma interface ERP em tempo real, esse atraso arruína a experiência do usuário.</p>
+        <section class="cs-story" id="detailView-interior-logistics">
+          <div class="sales-wrap">
+            <div class="cs-spread">
+              <div class="cs-copy">
+                <p class="sales-eyebrow">CASO 02 · ARQUITETURA SERVERLESS · AWS</p>
+                <h2>Respostas rápidas para o ERP na AWS</h2>
+                <p class="cs-result">O tempo de inicialização a frio caiu para menos de 150 ms. As tarefas demoradas passaram para uma fila e a redução da capacidade do Aurora fora do expediente cortou os custos do banco em mais de 60% nesse período.</p>
+                <ul class="cs-stack"><li>AWS Lambda (Hono)</li><li>API Gateway</li><li>RDS Proxy</li><li>Aurora v2</li><li>EventBridge &amp; SQS</li></ul>
+              </div>
+              <figure class="flow" aria-label="ERP serverless">
+                <div class="flow-map">
+                  <svg viewBox="0 0 600 410" aria-hidden="true">
+                    <g data-route="1">
+                      <path d="M94 215L300 113" class="rail"/>
+                      <path d="M94 215L300 113" pathLength="100" class="signal"/>
+                      <path transform="translate(197 164) rotate(-26)" d="M-8-8L9 0-8 8Z" fill="#91eadd"/>
+                    </g>
+                    <g data-route="2">
+                      <path d="M300 113L506 215" class="rail"/>
+                      <path d="M300 113L506 215" pathLength="100" class="signal"/>
+                      <path transform="translate(403 164) rotate(26)" d="M-8-8L9 0-8 8Z" fill="#91eadd"/>
+                    </g>
+                    <g data-route="3">
+                      <path d="M300 113L300 317" class="rail"/>
+                      <path d="M300 113L300 317" pathLength="100" class="signal"/>
+                      <path transform="translate(300 215) rotate(90)" d="M-8-8L9 0-8 8Z" fill="#91eadd"/>
+                    </g>
+                    <use href="#vd-queue" x="94" y="215" data-node="0"/>
+                    <use href="#vd-lambda" x="300" y="113" data-node="1"/>
+                    <use href="#vd-db" x="506" y="215" data-node="2"/>
+                    <use href="#vd-queue" x="300" y="317" data-node="3"/>
+                  </svg>
+                  <span class="flow-label l0">API Gateway</span>
+                  <span class="flow-label l1">Lambda</span>
+                  <span class="flow-label l2">Aurora</span>
+                  <span class="flow-label l3">SQS</span>
+                </div>
+                <figcaption data-play="Reproduzir" data-pause="Pausar" data-replay="Repetir">
+                  <ol>
+                    <li>O API Gateway verifica a identidade com o Cognito antes de encaminhar a requisição.</li>
+                    <li>O Hono roda no Lambda. Consultas e tarefas em segundo plano seguem caminhos separados.</li>
+                    <li>O RDS Proxy gerencia conexões com o Aurora PostgreSQL, onde as permissões dependem do perfil.</li>
+                    <li>O EventBridge envia tarefas ao SQS. Um worker Lambda grava arquivos no S3 e envia avisos via SNS e SES.</li>
+                  </ol>
+                </figcaption>
+              </figure>
+            </div>
+            <div class="cs-context">
+              <div><h3>Desafio</h3><p>Evitar cold starts lentos, esgotamento de conexões no PostgreSQL, permissões rígidas multi-tenant e timeouts em tarefas pesadas de geração de documentos.</p></div>
+              <div><h3>Arquitetura</h3><p>Hono sobre AWS Lambda, Cognito para AuthN com RBAC no PostgreSQL, RDS Proxy sobre Aurora Serverless v2 e workers assíncronos via EventBridge + SQS.</p></div>
+            </div>
+            <div class="cs-notes">
+              <h3>Decisões de engenharia</h3>
+              <div>
+                <details><summary>Latência Serverless (Hono vs. NestJS)</summary>
+                  <p><strong>Dilema:</strong> A especificação inicial propunha NestJS no AWS Lambda. Embora o NestJS forneça uma estrutura organizacional corporativa limpa, seu pesado contêiner de injeção de dependência leva a latências de partida a frio (cold start) de 1.5 a 3 segundos. Para uma interface ERP em tempo real, esse atraso arruína a experiência do usuário.</p>
                                 <p><strong>Decisão:</strong> Substituímos o NestJS por Hono rodando no Node.js. Hono é um framework ultra-leve e sem dependências, desenvolvido especificamente para ambientes serverless edge/lambda.</p>
-                                <div class="sticky-note-solution"><strong>Solução:</strong> As partidas a frio caíram para menos de 150ms, oferecendo uma experiência instantânea e suave para os clientes.</div>
-                            </div>
-
-                            <div class="sticky-note">
-                                <h4 class="sticky-note-title">Identidade Rígida vs. Permissões Dinâmicas</h4>
-                                <p><strong>Dilema:</strong> Gerenciar hierarquias complexas de clientes multi-tenant e permissões granulares baseadas em funções (RBAC) diretamente nos Grupos do Cognito é rígido, difícil de auditar e infla os payloads dos tokens JWT.</p>
+                                <p><strong>Solução:</strong> As partidas a frio caíram para menos de 150ms, oferecendo uma experiência instantânea e suave para os clientes.</p>
+                </details>
+                <details><summary>Identidade Rígida vs. Permissões Dinâmicas</summary>
+                  <p><strong>Dilema:</strong> Gerenciar hierarquias complexas de clientes multi-tenant e permissões granulares baseadas em funções (RBAC) diretamente nos Grupos do Cognito é rígido, difícil de auditar e infla os payloads dos tokens JWT.</p>
                                 <p><strong>Decisão:</strong> Utilizamos o Amazon Cognito estritamente para Autenticação (verificar identidade). Toda a Autorização (lógica de permissões) é gerenciada inteiramente nas tabelas do PostgreSQL.</p>
-                                <div class="sticky-note-solution"><strong>Solução:</strong> Isso mantém o Cognito limpo e seguro. Podemos atualizar limites de clientes ou permissões de fornecedores nas tabelas do BD sem alterar os esquemas do Cognito.</div>
-                            </div>
-
-                            <div class="sticky-note">
-                                <h4 class="sticky-note-title">Esgotamento de Conexões (RDS Proxy)</h4>
-                                <p><strong>Dilema:</strong> O PostgreSQL abre um processo separado do sistema operacional para cada conexão. Em serverless, as funções Lambda escalam horizontalmente. Um aumento repentino de acessos iniciaria dezenas de Lambdas, esgotando os limites de conexão do banco de dados.</p>
+                                <p><strong>Solução:</strong> Isso mantém o Cognito limpo e seguro. Podemos atualizar limites de clientes ou permissões de fornecedores nas tabelas do BD sem alterar os esquemas do Cognito.</p>
+                </details>
+                <details><summary>Esgotamento de Conexões (RDS Proxy)</summary>
+                  <p><strong>Dilema:</strong> O PostgreSQL abre um processo separado do sistema operacional para cada conexão. Em serverless, as funções Lambda escalam horizontalmente. Um aumento repentino de acessos iniciaria dezenas de Lambdas, esgotando os limites de conexão do banco de dados.</p>
                                 <p><strong>Decisão:</strong> Implantamos o Amazon RDS Proxy entre as funções Lambda e o banco de dados Aurora.</p>
-                                <div class="sticky-note-solution"><strong>Solução:</strong> O RDS Proxy mantém um pool de conexões persistente, multiplexando as solicitações de conexão das Lambdas ativas para manter estável o número de conexões no banco.</div>
-                            </div>
-
-                            <div class="sticky-note">
-                                <h4 class="sticky-note-title">Controle de Custos (Aurora Serverless v2)</h4>
-                                <p><strong>Dilema:</strong> Embora o Aurora Serverless v2 escale automaticamente com base nas unidades de capacidade (ACUs), consultas ineficientes ou polling excessivo do cliente acionarão um escalonamento de alta capacidade, gerando contas mensais inesperadamente altas.</p>
+                                <p><strong>Solução:</strong> O RDS Proxy mantém um pool de conexões persistente, multiplexando as solicitações de conexão das Lambdas ativas para manter estável o número de conexões no banco.</p>
+                </details>
+                <details><summary>Controle de Custos (Aurora Serverless v2)</summary>
+                  <p><strong>Dilema:</strong> Embora o Aurora Serverless v2 escale automaticamente com base nas unidades de capacidade (ACUs), consultas ineficientes ou polling excessivo do cliente acionarão um escalonamento de alta capacidade, gerando contas mensais inesperadamente altas.</p>
                                 <p><strong>Decisão:</strong> Definimos limites rígidos de mínimo/máximo no escalonamento de ACU dentro do Terraform e implementamos camadas de cache (React Query) no frontend.</p>
-                                <div class="sticky-note-solution"><strong>Solução:</strong> O banco de dados escala com segurança para sua capacidade mínima (0,5 ACUs) fora de pico, reduzindo os custos operacionais do banco em mais de 60%.</div>
-                            </div>
-
-                            <div class="sticky-note">
-                                <h4 class="sticky-note-title">Cargas de Trabalho de Longa Duração</h4>
-                                <p><strong>Dilema:</strong> Gerar catálogos de alta resolução com mais de 200 páginas ou processar planilhas Excel massivas pode facilmente exceder o limite estrito de tempo de execução de 15 minutos do AWS Lambda.</p>
+                                <p><strong>Solução:</strong> O banco de dados escala com segurança para sua capacidade mínima (0,5 ACUs) fora de pico, reduzindo os custos operacionais do banco em mais de 60%.</p>
+                </details>
+                <details><summary>Cargas de Trabalho de Longa Duração</summary>
+                  <p><strong>Dilema:</strong> Gerar catálogos de alta resolução com mais de 200 páginas ou processar planilhas Excel massivas pode facilmente exceder o limite estrito de tempo de execução de 15 minutos do AWS Lambda.</p>
                                 <p><strong>Decisão:</strong> Usamos um roteador EventBridge e uma fila SQS para processar tarefas assíncronas padrão.</p>
-                                <div class="sticky-note-solution"><strong>Solução:</strong> O desacoplamento da fila significa que, se as cargas crescerem, poderemos migrar os workers para contêineres AWS Fargate (ECS) na Fase 2 sem reescrever a API principal.</div>
-                            </div>
-                        </div>
-                    </details>
-                </article>
+                                <p><strong>Solução:</strong> O desacoplamento da fila significa que, se as cargas crescerem, poderemos migrar os workers para contêineres AWS Fargate (ECS) na Fase 2 sem reescrever a API principal.</p>
+                </details>
+              </div>
             </div>
+          </div>
         </section>
 
-        <section class="sales-section" id="detailView-chatwoot-crm">
-            <div class="sales-wrap">
-                <article class="proof-dossier" data-reveal>
-                    <div class="dossier-header">
-                        <div>
-                            <p class="sales-eyebrow">CASO 03 · SINCRONIZAÇÃO MULTI-TENANT · CRM</p>
-                            <h2>Cadastros de clientes sincronizados entre CRMs</h2>
-                        </div>
-                        <ul class="stack-chips" aria-label="Tecnologias utilizadas">
-                            <li class="stack-chip">Chatwoot</li>
-                            <li class="stack-chip">EspoCRM</li>
-                            <li class="stack-chip">HubSpot</li>
-                            <li class="stack-chip">Webhooks</li>
-                        </ul>
-                    </div>
-                    <p>Equipes distintas precisavam de cadastros consistentes. Um fluxo reutilizável conectou o Chatwoot ao EspoCRM e ao HubSpot e atualizou registros quando chegavam novas conversas.</p>
-                    <div class="dossier-grid">
-                        <div class="dossier-col">
-                            <h3>Desafio</h3>
-                            <p>Evitar fluxos duplicados por cliente, condições de corrida sob picos de webhooks e falhas silenciosas quando leads eram convertidos manualmente.</p>
-                        </div>
-                        <div class="dossier-col">
-                            <h3>Arquitetura</h3>
-                            <p>Fluxo parametrizado multi-tenant com busca dinâmica de configuração, deduplicação em várias etapas e recuperação automática de mapeamentos expirados.</p>
-                        </div>
-                        <div class="dossier-col">
-                            <h3>Resultado</h3>
-                            <p>Um único fluxo atendendo múltiplos CRMs e clientes simultaneamente, preservando 100% de integridade dos registros de contato e lead.</p>
-                        </div>
-                    </div>
-                    <details class="case-architecture">
-                        <summary>Veja a arquitetura e as decisões</summary>
-                        <div class="diagram-wrap whiteboard-bg" style="overflow-x: auto; display: flex; flex-direction: column; align-items: center;">
-                            <h3 style="font-size: 1.25rem; font-weight: 700; margin-bottom: 2rem; align-self: flex-start; color: var(--ink);">Esquema de Integração (n8n Workflow)</h3>
-                            <div class="mermaid" style="width: 100%; max-width: 800px;">
-                              graph TD
-                                  classDef orange fill:#fff,stroke:#ff9900,stroke-width:2px;
-                                  classDef blue fill:#fff,stroke:#00a1e0,stroke-width:2px;
-                                  classDef purple fill:#fff,stroke:#9933ff,stroke-width:2px;
-                                  classDef red fill:#fff,stroke:#ff3366,stroke-width:2px;
-                                  classDef green fill:#fff,stroke:#24b07c,stroke-width:2px;
-                                  classDef grey fill:#fff,stroke:#7f8c8d,stroke-width:2px;
-
-                                  Chatwoot["<img src='https://img.icons8.com/color/48/chat.png' width='36' height='36'/><br/><b>Chatwoot Trigger</b>"]
-                                  Validate["<img src='https://img.icons8.com/color/48/checked.png' width='36' height='36'/><br/><b>Validar Webhook</b>"]
-                                  MapChatwoot["<img src='https://img.icons8.com/color/48/map.png' width='36' height='36'/><br/><b>Map Chatwoot</b>"]
-                                  GetTenant["<img src='https://img.icons8.com/color/48/admin-settings-male.png' width='36' height='36'/><br/><b>Obter Config Tenant</b>"]
-                                  MapCRM["<img src='https://img.icons8.com/color/48/automatic.png' width='36' height='36'/><br/><b>Mapear Config CRM</b>"]
-                                  CheckMap["<img src='https://img.icons8.com/color/48/database.png' width='36' height='36'/><br/><b>Verificar Mapa Contato</b>"]
-                                  SwitchCRM["<img src='https://img.icons8.com/color/48/split.png' width='36' height='36'/><br/><b>Switch: CRM Vendor</b>"]
-
-                                  Chatwoot --> Validate
-                                  Validate -->|Válido| MapChatwoot
-                                  MapChatwoot --> GetTenant
-                                  GetTenant --> MapCRM
-                                  MapCRM --> CheckMap
-                                  CheckMap --> SwitchCRM
-
-                                  subgraph HubSpotFlow [HubSpot Branch]
-                                      HubSpotOps["<img src='https://img.icons8.com/color/48/organization.png' width='36' height='36'/><br/><b>HubSpot: Sem Operação</b>"]
-                                  end
-
-                                  subgraph EspoFlow [EspoCRM Branch]
-                                      MapEspo["<img src='https://img.icons8.com/color/48/data-configuration.png' width='36' height='36'/><br/><b>Mapear EspoCRM</b>"]
-                                      CheckLead["<img src='https://img.icons8.com/color/48/search.png' width='36' height='36'/><br/><b>Check: Lead Existe?</b>"]
-                                      FetchContact["<img src='https://img.icons8.com/color/48/find-user-male.png' width='36' height='36'/><br/><b>Obter Contato Espo</b>"]
-                                      CreateLead["<img src='https://img.icons8.com/color/48/add-user-group-man-man.png' width='36' height='36'/><br/><b>Criar Lead Espo</b>"]
-                                      CheckContact["<img src='https://img.icons8.com/color/48/question-mark.png' width='36' height='36'/><br/><b>Contato Existe?</b>"]
-                                      UpdateContact["<img src='https://img.icons8.com/color/48/edit-user-male.png' width='36' height='36'/><br/><b>Atualizar Contato</b>"]
-                                      CreateContactMap["<img src='https://img.icons8.com/color/48/flow-chart.png' width='36' height='36'/><br/><b>Criar Mapa Contato</b>"]
-                                      FetchLeadInfo["<img src='https://img.icons8.com/color/48/about.png' width='36' height='36'/><br/><b>Obter Info Lead</b>"]
-                                      LeadCondition["<img src='https://img.icons8.com/color/48/rules.png' width='36' height='36'/><br/><b>Lead é Válido?</b>"]
-                                      UpdateLead["<img src='https://img.icons8.com/color/48/edit-user-female.png' width='36' height='36'/><br/><b>Atualizar Lead</b>"]
-                                      DeleteMapping["<img src='https://img.icons8.com/color/48/delete-link.png' width='36' height='36'/><br/><b>Deletar Mapa Antigo</b>"]
-                                  end
-
-                                  SwitchCRM -->|HubSpot| HubSpotOps
-                                  SwitchCRM -->|EspoCRM| MapEspo
-
-                                  MapEspo --> CheckLead
-                                  CheckLead -->|Sim| FetchContact
-                                  CheckLead -->|Não| CreateLead
-
-                                  FetchContact --> CheckContact
-                                  CheckContact -->|Sim| UpdateContact
-                                  CheckContact -->|Não| CreateContactMap
-
-                                  CreateLead --> CreateContactMap
-                                  CreateContactMap --> FetchLeadInfo
-                                  FetchLeadInfo --> LeadCondition
-                                  LeadCondition -->|Sim| UpdateLead
-                                  LeadCondition -->|Não| DeleteMapping
-
-                                  %% Classes
-                                  class Chatwoot,Validate,MapChatwoot blue;
-                                  class GetTenant,MapCRM,CheckMap,SwitchCRM orange;
-                                  class HubSpotOps red;
-                                  class MapEspo,CheckLead,FetchContact,CreateLead,CheckContact,UpdateContact,CreateContactMap,FetchLeadInfo,LeadCondition,UpdateLead,DeleteMapping green;
-                            </div>
-                        </div>
-
-                        <h3 class="section-title" style="margin-top: 2.5rem; margin-bottom: 1.5rem;">Dilemas Técnicos &amp; Soluções</h3>
-                        <div class="sticky-notes-container">
-                            <div class="sticky-note">
-                                <h4 class="sticky-note-title">Roteamento Dinâmico Multi-Tenant</h4>
-                                <p><strong>Dilema:</strong> Gerenciar fluxos n8n separados para o CRM de cada cliente seria um pesadelo de manutenção conforme a empresa ganhasse escala.</p>
+        <section class="cs-story" id="detailView-chatwoot-crm">
+          <div class="sales-wrap">
+            <div class="cs-spread">
+              <div class="cs-copy">
+                <p class="sales-eyebrow">CASO 03 · SINCRONIZAÇÃO MULTI-TENANT · CRM</p>
+                <h2>Um fluxo para vários CRMs</h2>
+                <p class="cs-result">Dezenas de clientes compartilham um único fluxo. Ele verifica se o contato já existe antes de criar um cadastro e remove vínculos inválidos quando a equipe comercial converte um lead.</p>
+                <ul class="cs-stack"><li>Chatwoot</li><li>EspoCRM</li><li>HubSpot</li><li>Webhooks</li></ul>
+              </div>
+              <figure class="flow" aria-label="Sincronização de CRMs">
+                <div class="flow-map">
+                  <svg viewBox="0 0 600 410" aria-hidden="true">
+                    <g data-route="1">
+                      <path d="M94 215L300 113" class="rail"/>
+                      <path d="M94 215L300 113" pathLength="100" class="signal"/>
+                      <path transform="translate(197 164) rotate(-26)" d="M-8-8L9 0-8 8Z" fill="#91eadd"/>
+                    </g>
+                    <g data-route="2">
+                      <path d="M300 113L506 215" class="rail"/>
+                      <path d="M300 113L506 215" pathLength="100" class="signal"/>
+                      <path transform="translate(403 164) rotate(26)" d="M-8-8L9 0-8 8Z" fill="#91eadd"/>
+                    </g>
+                    <g data-route="3">
+                      <path d="M300 113L300 317" class="rail"/>
+                      <path d="M300 113L300 317" pathLength="100" class="signal"/>
+                      <path transform="translate(300 215) rotate(90)" d="M-8-8L9 0-8 8Z" fill="#91eadd"/>
+                    </g>
+                    <use href="#vd-screen" x="94" y="215" data-node="0"/>
+                    <use href="#vd-router" x="300" y="113" data-node="1"/>
+                    <use href="#vd-queue" x="506" y="215" data-node="2"/>
+                    <use href="#vd-db" x="300" y="317" data-node="3"/>
+                  </svg>
+                  <span class="flow-label l0">Chatwoot</span>
+                  <span class="flow-label l1">n8n</span>
+                  <span class="flow-label l2">HubSpot</span>
+                  <span class="flow-label l3">EspoCRM</span>
+                </div>
+                <figcaption data-play="Reproduzir" data-pause="Pausar" data-replay="Repetir">
+                  <ol>
+                    <li>O Chatwoot envia um webhook. A validação bloqueia dados inválidos.</li>
+                    <li>O n8n carrega a configuração do cliente e verifica o mapeamento do CRM.</li>
+                    <li>O fluxo do HubSpot termina sem gravar registros.</li>
+                    <li>O EspoCRM atualiza contatos ou cria leads e contatos ausentes. Referências inválidas acionam a limpeza do mapeamento.</li>
+                  </ol>
+                </figcaption>
+              </figure>
+            </div>
+            <div class="cs-context">
+              <div><h3>Desafio</h3><p>Evitar fluxos duplicados por cliente, condições de corrida sob picos de webhooks e falhas silenciosas quando leads eram convertidos manualmente.</p></div>
+              <div><h3>Arquitetura</h3><p>Fluxo parametrizado multi-tenant com busca dinâmica de configuração, deduplicação em várias etapas e recuperação automática de mapeamentos expirados.</p></div>
+            </div>
+            <div class="cs-notes">
+              <h3>Decisões de engenharia</h3>
+              <div>
+                <details><summary>Roteamento Dinâmico Multi-Tenant</summary>
+                  <p><strong>Dilema:</strong> Gerenciar fluxos n8n separados para o CRM de cada cliente seria um pesadelo de manutenção conforme a empresa ganhasse escala.</p>
                                 <p><strong>Decisão:</strong> Criamos um fluxo parametrizado usando buscas dinâmicas (Configurações do Tenant) e um nó de roteamento CENTRAL para direcionar as cargas com base na configuração do cliente.</p>
-                                <div class="sticky-note-solution"><strong>Solução:</strong> Um único fluxo n8n suporta múltiplos CRMs e dezenas de clientes simultaneamente com custo zero de manutenção.</div>
-                            </div>
-
-                            <div class="sticky-note">
-                                <h4 class="sticky-note-title">Condições de Corrida &amp; Deduplicação</h4>
-                                <p><strong>Dilema:</strong> Picos de webhooks podem gerar contatos duplicados no CRM se várias mensagens com o mesmo e-mail chegarem antes que o banco de dados conclua a criação do primeiro contato.</p>
+                                <p><strong>Solução:</strong> Um único fluxo n8n suporta múltiplos CRMs e dezenas de clientes simultaneamente com custo zero de manutenção.</p>
+                </details>
+                <details><summary>Condições de Corrida &amp; Deduplicação</summary>
+                  <p><strong>Dilema:</strong> Picos de webhooks podem gerar contatos duplicados no CRM se várias mensagens com o mesmo e-mail chegarem antes que o banco de dados conclua a criação do primeiro contato.</p>
                                 <p><strong>Decisão:</strong> Implementamos uma validação em várias etapas (Verificar se Lead Existe -> Verificar se Contato Existe se houver correspondência).</p>
-                                <div class="sticky-note-solution"><strong>Solução:</strong> Garante que o fluxo de trabalho atualize os registros de CRM existentes dinamicamente, mantendo a integridade dos dados em 100%.</div>
-                            </div>
-
-                            <div class="sticky-note">
-                                <h4 class="sticky-note-title">Mapeamentos Expirados de IDs</h4>
-                                <p><strong>Dilema:</strong> Quando um operador converte manualmente um Lead em Contato no CRM, referências antigas de IDs na tabela do n8n causam erros de sincronização nas mensagens futuras.</p>
+                                <p><strong>Solução:</strong> Garante que o fluxo de trabalho atualize os registros de CRM existentes dinamicamente, mantendo a integridade dos dados em 100%.</p>
+                </details>
+                <details><summary>Mapeamentos Expirados de IDs</summary>
+                  <p><strong>Dilema:</strong> Quando um operador converte manualmente um Lead em Contato no CRM, referências antigas de IDs na tabela do n8n causam erros de sincronização nas mensagens futuras.</p>
                                 <p><strong>Decisão:</strong> Adicionamos um ramo de verificação que valida o estado do registro no CRM.</p>
-                                <div class="sticky-note-solution"><strong>Solução:</strong> Se a referência estiver expirada, o n8n aciona a exclusão do mapeamento antigo automaticamente, reiniciando o fluxo de forma limpa.</div>
-                            </div>
-                        </div>
-                    </details>
-                </article>
+                                <p><strong>Solução:</strong> Se a referência estiver expirada, o n8n aciona a exclusão do mapeamento antigo automaticamente, reiniciando o fluxo de forma limpa.</p>
+                </details>
+              </div>
+            </div>
+          </div>
+        </section>
+        <section class="sales-section sales-home-close">
+            <div class="sales-wrap sales-split">
+                <div><p class="sales-eyebrow">Revisão de arquitetura</p>
+                    <h2>Enfrenta desafios parecidos na sua integração?</h2></div>
+                <div><p>Conte quais sistemas precisam se comunicar e onde a integração falha. Vamos analisar a arquitetura e definir os próximos passos.</p>
+                    <div class="sales-actions">
+                        <a class="btn-primary" href="contact.html">Conversar sobre o projeto</a>
+                        <a class="sales-link" href="https://calendly.com/veridata/discovery" target="_blank" rel="noopener">Agendar uma conversa</a>
+                    </div>
+                </div>
             </div>
         </section>
     </main>
     <div id="footer-placeholder"></div>
     <script>window.resRoot = '../';</script>
     <script src="../assets/js/main.js" defer></script>
-    <script src="../assets/js/case-studies.js" type="module"></script>
+    <script src="../assets/js/case-studies.js?v=004a" type="module"></script>
 </body>
 </html>

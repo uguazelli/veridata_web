@@ -1,121 +1,137 @@
-/* Spec 002 — Architectural decision cards & technical Mermaid whiteboard */
-
-.sticky-notes-container {
+/* Case study index and editorial spreads */
+.flow-library { position: absolute; }
+.cs-intro, .cs-spread, .cs-context, .cs-notes {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 1.25rem;
-    margin-top: 1.5rem;
+    grid-template-columns: 4fr 5fr;
+    gap: clamp(2rem, 5vw, 5rem);
+    align-items: center;
 }
+.sales-main .cs-intro {
+    padding-block: clamp(2rem, 5vw, 5rem);
+    background: none;
+    position: static;
+}
+.cs-intro h1, .cs-story h2 {
+    font: 700 clamp(3rem, 5.4vw, 4.8rem)/1.02 var(--sans);
+    letter-spacing: -.055em;
+    color: var(--ink);
+    margin: 1rem 0 0;
+    text-wrap: balance;
+}
+.cs-intro nav { display: grid; }
+.cs-intro a {
+    display: grid;
+    grid-template-columns: auto 1fr auto auto;
+    align-items: center;
+    gap: 1rem;
+    padding: 1.15rem 0;
+    border-bottom: 1px solid var(--rule-strong);
+    color: var(--ink);
+    font-weight: 600;
+    text-decoration: none;
+}
+.cs-intro a:hover, .cs-notes summary:hover { color: var(--cta); }
+.cs-intro small, .cs-intro em, .cs-stack {
+    font: 500 .8rem/1.6 var(--mono);
+    color: var(--accent);
+}
+.cs-intro a span { font-size: 1.35rem; color: var(--cta); }
+.cs-story { background: white; padding-block: clamp(3rem, 6vw, 6rem); }
+.cs-story:nth-of-type(2) { background: var(--paper); }
+.cs-story h2 { font-size: clamp(2rem, 3.4vw, 3.25rem); line-height: 1.09; }
+.cs-story p:not(.sales-eyebrow) {
+    color: var(--text-muted);
+    line-height: 1.65;
+    margin: .65rem 0 0;
+}
+.cs-story .cs-copy .cs-result { font-size: 1.12rem; color: var(--text); margin: 1.5rem 0; }
+.cs-stack { display: flex; flex-wrap: wrap; gap: .4rem 1rem; list-style: none; padding: 0; margin: 0; }
+.cs-context, .cs-notes {
+    align-items: start;
+    margin-top: 2.5rem;
+    border-top: 1px solid var(--rule);
+    padding-top: 2rem;
+}
+.cs-story h3 { font: 700 1.25rem/1.3 var(--sans); margin: 0; letter-spacing: -.025em; }
+.cs-notes details { border-bottom: 1px solid var(--rule); padding-bottom: 1rem; }
+.cs-notes details + details { padding-top: 1rem; }
+.cs-notes summary {
+    display: flex;
+    justify-content: space-between;
+    cursor: pointer;
+    font-weight: 600;
+    gap: 1rem;
+}
+.cs-notes summary::-webkit-details-marker { display: none; }
+.cs-notes summary::after { content: '+'; color: var(--cta); font-size: 1.35rem; line-height: 1; }
+.cs-notes details[open] summary::after { content: '−'; }
 
-.sticky-note {
-    background: var(--surface, #FFFFFF);
-    border: 1px solid var(--rule, #DCE3E9);
-    border-left: 3px solid var(--accent, #0F5E5C);
-    border-radius: var(--radius-lg, 16px);
-    box-shadow: var(--shadow-ambient, 0 1px 2px rgba(10, 24, 34, 0.04));
-    padding: 1.25rem 1.35rem;
+/* Isometric system maps */
+.flow {
+    margin: 0;
+    background: var(--ink);
+    color: white;
+    border-radius: var(--radius-xl);
+    overflow: hidden;
+    box-shadow: var(--shadow-ink);
+}
+.flow-map {
     position: relative;
-    transition: border-color 180ms ease, box-shadow 180ms ease;
+    background: radial-gradient(ellipse, #16424c88, transparent 70%),
+        repeating-linear-gradient(26.56deg, #89cede0d 0 1px, transparent 1px 32px),
+        repeating-linear-gradient(-26.56deg, #89cede0d 0 1px, transparent 1px 32px);
 }
-
-.sticky-note:hover {
-    border-color: var(--rule-strong, #BCC8D3);
-    border-left-color: var(--accent, #0F5E5C);
-    box-shadow: var(--shadow-card, 0 4px 12px rgba(10, 24, 34, 0.06));
+.flow-map svg { width: 100%; height: auto; display: block; }
+.flow-label {
+    position: absolute;
+    transform: translateX(-50%);
+    white-space: nowrap;
+    color: #e5f2f5;
+    font: 600 clamp(.78rem, 1.1vw, 1rem)/1.15 var(--sans);
 }
-
-.sticky-note-kicker {
-    display: block;
-    font-family: var(--mono, "IBM Plex Mono", ui-monospace, monospace);
-    font-size: 0.72rem;
-    font-weight: 500;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--accent, #0F5E5C);
-    margin-bottom: 0.45rem;
+.l0, .l2 { top: 66%; }
+.l0 { left: 16%; }
+.l2 { left: 84%; }
+.l1, .l3 { left: 50%; }
+.l1 { top: 3%; }
+.l3 { top: 90%; }
+.rail { stroke: #408b8b; stroke-width: 5; }
+.signal { stroke: #7ffff0; stroke-width: 8; stroke-dasharray: 12 110; stroke-dashoffset: 12; stroke-linecap: round;
+    filter: drop-shadow(0 0 5px #57fff1); }
+[data-node].lit { filter: drop-shadow(0 0 10px #50e8cfaa); }
+.flow-label.lit { color: #7ffff0; }
+.flow figcaption { border-top: 1px solid #294452; padding: 1.15rem 1.5rem; }
+.flow ol { padding-left: 1rem; margin: 0; color: #d3e2eb; font-size: .95rem; line-height: 1.5; }
+.flow.enhanced ol { padding: 0; list-style: none; min-height: 4.5em; }
+.flow-controls { display: flex; gap: .35rem; align-items: center; margin-bottom: .75rem; }
+.flow button {
+    background: transparent;
+    color: #c1d5df;
+    font: 500 .86rem var(--mono);
+    border: 1px solid #3d5865;
+    border-radius: 50%;
+    min-width: 40px;
+    height: 40px;
+    cursor: pointer;
 }
-
-.sticky-note-title {
-    font-size: 1.05rem;
-    font-weight: 700;
-    letter-spacing: -0.015em;
-    color: var(--ink, #0A1822);
-    margin-bottom: 0.65rem;
-    line-height: 1.3;
+.flow button:last-child { border-radius: var(--radius-pill); padding: 0 .9rem; margin-left: auto; }
+.flow button:hover, .flow button[aria-pressed=true] { color: var(--ink); background: #89eadb; }
+.sales-main .flow button:focus-visible { outline-color: #89eadb; }
+@media (max-width: 900px) {
+    .cs-intro, .cs-spread, .cs-context, .cs-notes { grid-template-columns: 1fr; gap: 1.5rem; }
+    .cs-intro h1 { font-size: clamp(2.4rem, 8vw, 3.5rem); }
+    .cs-intro a { gap: .6rem; font-size: .94rem; }
+    .flow figcaption { padding: 1rem; }
+    .flow.enhanced ol { min-height: 6em; }
 }
-
-.sticky-note p {
-    font-size: 0.92rem;
-    line-height: 1.58;
-    color: var(--text-muted, #4A5B68);
-    margin: 0 0 0.65rem;
-}
-
-.sticky-note p:last-child {
-    margin-bottom: 0;
-}
-
-.sticky-note p strong {
-    color: var(--ink, #0A1822);
-    font-weight: 600;
-}
-
-.sticky-note-solution {
-    font-size: 0.9rem;
-    font-weight: 600;
-    color: var(--accent, #0F5E5C);
-    margin-top: 0.75rem;
-    padding-top: 0.65rem;
-    border-top: 1px solid var(--rule, #DCE3E9);
-}
-
-/* Technical whiteboard container for Mermaid reference architectures */
-.diagram-wrap {
-    background: var(--paper, #F6F8FA);
-    border: 1px solid var(--rule-strong, #BCC8D3);
-    border-radius: var(--radius-xl, 20px);
-    box-shadow: var(--shadow-card);
-    padding: clamp(1.25rem, 3vw, 2.25rem);
-    margin-top: 1rem;
-    overflow-x: auto;
-    box-shadow: inset 0 1px 3px rgba(10, 24, 34, 0.04);
-}
-
-.whiteboard-bg {
-    background-color: var(--paper, #F6F8FA);
-    background-size: 24px 24px;
-    background-image:
-        linear-gradient(to right, rgba(15, 94, 92, 0.06) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(15, 94, 92, 0.06) 1px, transparent 1px);
-}
-
-/* Uniform scaling and alignment for icons inside Mermaid nodes */
-.mermaid svg {
-    max-width: 100%;
-    height: auto;
-}
-
-.mermaid svg img {
-    width: 44px !important;
-    height: 44px !important;
-    max-width: 44px !important;
-    max-height: 44px !important;
-    object-fit: contain !important;
-    display: block !important;
-    margin: 0 auto 6px auto !important;
-}
-
-.mermaid .node label {
-    display: flex !important;
-    flex-direction: column !important;
-    align-items: center !important;
-    justify-content: center !important;
-    text-align: center !important;
-    padding: 8px !important;
-}
-
-@media (max-width: 760px) {
-    .sticky-notes-container {
-        grid-template-columns: minmax(0, 1fr);
-    }
+@media (max-width: 480px) {
+    .cs-intro em { display: none; }
+    .cs-intro a { grid-template-columns: auto 1fr auto; }
+    .flow-map { padding-block: 1rem; }
+    .flow-label { font-size: clamp(.7rem, 3.2vw, .87rem); }
+    .l0 { left: 17%; }
+    .l2 { left: 83%; }
+    .l3 { top: 87%; }
+    .flow button { min-width: 34px; height: 36px; padding: 0; }
+    .flow button:last-child { padding: 0 .55rem; font-size: .75rem; }
 }

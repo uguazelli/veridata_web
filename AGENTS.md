@@ -14,7 +14,7 @@ This file documents the current repository state, architecture, conventions, and
     - Environment variables: `RESEND_API_KEY` (required), `CONTACT_TO_EMAIL` (default: `hello@veridatapro.com`), `CONTACT_FROM_EMAIL` (default: `onboarding@resend.dev`).
 - **External Runtime Dependencies (CDN):**
   - Google Fonts: `Public Sans` (weights `400`, `500`, `600`, `700`) and `IBM Plex Mono` (weights `400`, `500`, `600`). Legacy `privacy.html` also loads `Material Symbols Outlined`.
-  - Mermaid.js v10 (`https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs`), lazy-loaded by `assets/js/case-studies.js` when a `<details class="case-architecture">` block is opened. Mermaid diagrams reference external icons from `icons8.com` and `raw.githubusercontent.com/awslabs/aws-icons-for-plantuml`.
+  - Case studies use local inline SVG and the Web Animations API. Keep static steps available without JavaScript.
 
 ### Build, Lint & Dev Commands
 
@@ -61,11 +61,11 @@ This file documents the current repository state, architecture, conventions, and
 │   ├── css/
 │   │   ├── styles.css                  # ~8,880 lines: :root tokens, legacy pages, shared header/footer
 │   │   ├── sales.css                   # ~1,542 lines: Crisp Architectural Light & Deep Ink commercial layout system
-│   │   └── case-studies.css            # ~120 lines: Mermaid whiteboard container & decision-grid styles
+│   │   └── case-studies.css            # Editorial spreads, responsive maps and controls
 │   ├── js/
 │   │   ├── main.js                     # ~174 lines: lang redirect, header/footer fetch + i18n, nav active states, mobile dialog, sticky scroll & reveal
 │   │   ├── contact-form.js             # ~42 lines: ?topic= preselect + async POST /contact + status feedback
-│   │   └── case-studies.js             # ~27 lines: lazy-loads Mermaid v10 on .case-architecture toggle
+│   │   └── case-studies.js             # Playback and stage selection
 │   └── images/                         # 10 actively referenced assets, 14 unreferenced legacy/diagram assets
 ├── en/                                 # 12 English HTML pages (lang="en") — source of truth
 ├── pt/                                 # 12 Portuguese HTML pages (lang="pt-BR") — exact filename mirror
@@ -99,7 +99,7 @@ This file documents the current repository state, architecture, conventions, and
   - `setupNavigation()` marks `aria-current="page"` and `.active`, maps `integrationPages = ['odoo-integration', 'healthcare-integration']` to highlight `integrations.html`, rewrites `[data-language]` switcher links preserving page/query/hash, and drives `<dialog id="mobile-menu">` (desktop breakpoint `min-width: 1100px`).
   - Adds `.is-scrolled` sticky-header scroll state and runs an `IntersectionObserver`-based `[data-reveal]` scroll reveal (respecting `prefers-reduced-motion`).
 - `assets/js/contact-form.js`: Reads `?topic=` from query string (`ai`, `integration`, `partnership`) to preselect `#topic`, submits form JSON via `fetch(inquiry.action, { method: 'POST' })`, and displays localized `data-sending` / `data-success` / `data-error` text.
-- `assets/js/case-studies.js`: Lazy-imports Mermaid v10 when a `.case-architecture` `<details>` element is toggled open; hides `.diagram-wrap` cleanly if the CDN cannot load.
+- `assets/js/case-studies.js` runs a single sequence on entry, pauses offscreen and respects reduced motion. Version both case-specific CSS and JS together across all locales (currently `004a`).
 - `functions/contact.js`: Maps `topic` keys to email labels (`ai` → `Production AI & Agent Workflows`, `integration` → `Enterprise Integration & Automation`, `partnership` → `Consulting firm partnership`).
 
 ### Routing & Localization Mechanics
@@ -142,7 +142,7 @@ This file documents the current repository state, architecture, conventions, and
 | `consulting-partners.html` | `/en/consulting-partners` | `For Consulting Firms` (Partner delivery models) | `styles.css` + `sales.css` | `Organization` + `Service` JSON-LD + OG/Twitter |
 | `odoo-integration.html` | `/en/odoo-integration` | `Odoo Integration Architecture` (Secondary ERP integration page) | `styles.css` + `sales.css` | `Organization` + `Service` JSON-LD + OG/Twitter |
 | `healthcare-integration.html` | `/en/healthcare-integration` | `Healthcare systems integration` (Secondary industry page) | `styles.css` + `sales.css` | Title + meta description + OG/Twitter |
-| `case-studies.html` | `/en/case-studies` | `Work we’ve delivered` (3 expandable Mermaid cases) | `styles.css` + `case-studies.css` + `sales.css` | Title + meta description + OG/Twitter |
+| `case-studies.html` | `/en/case-studies` | `Systems in production` (3 illustrated flows and 11 engineering decisions) | `styles.css` + `case-studies.css` + `sales.css` | Title + meta description + OG/Twitter |
 | `how-we-work.html` | `/en/how-we-work` | `How we work` (3-step delivery overview) | `styles.css` + `sales.css` | Title + meta description + OG/Twitter |
 | `leadership.html` | `/en/leadership` | `Ugo Guazelli` (Founder bio, timeline, certifications; credential cards: `15+`, `MuleSoft`, `AWS`, `API-Led`) | `styles.css` + `sales.css?v=003a` | `Organization` + `Person` + `WebPage` JSON-LD + OG/Twitter |
 | `contact.html` | `/en/contact` | `Discuss your project` (Form + Calendly + email + WhatsApp) | `styles.css` + `sales.css` | Title + meta description + OG/Twitter |
@@ -181,7 +181,7 @@ This file documents the current repository state, architecture, conventions, and
   - Whenever `components/header.html` or `components/footer.html` text changes, update `translations.pt` and `translations.es` in `assets/js/main.js`.
   - Write natural, engineering-grade PT-BR (`você` / `sua equipe`) and ES (`tú` / `tu equipo`) — do not produce stiff literal translations. Keep platform names exact (`MuleSoft`, `SAP CPI`, `AWS`, `Odoo`, `Salesforce Health Cloud`, `ERP`, `CRM`, `API`).
   - Keep `canonical`, `hreflang` (`en`, `pt-BR`, `es`, `x-default`), `og:locale` (`en_US`, `pt_BR`, `es_ES`), `sitemap.xml`, `_redirects`, and `llms.txt` synchronized.
-- **HTML & JS standards:** Semantic HTML5, accessible ARIA labels (`aria-label`, `aria-current`, `role="status"`), `defer` scripts, graceful fallbacks (e.g., Mermaid CDN offline handling), relative `.html` internal links, clean URLs in canonicals/sitemaps.
+- **HTML & JS standards:** Semantic HTML5, accessible ARIA labels (`aria-label`, `aria-current`, `role="status"`), `defer` scripts, graceful fallbacks (e.g., static architecture maps), relative `.html` internal links, clean URLs in canonicals/sitemaps.
 
 ---
 
