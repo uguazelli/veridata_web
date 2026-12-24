@@ -8712,7 +8712,7 @@ body:has(.sales-menu[open]) { overflow: hidden; }
     outline-offset: 3px;
 }
 
-@media (max-width: 1099px) {
+@media (max-width: 1199px) {
     .site-header .header-nav,
     .sales-header-actions .sales-languages,
     .site-header .sales-header-cta {

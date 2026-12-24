@@ -12,6 +12,7 @@ const translations = {
         'nav.primary': 'Navegação principal',
         'nav.ai': 'IA em Produção',
         'nav.integration': 'Integração Corporativa',
+        'nav.tools': 'Ferramentas',
         'nav.work': 'Casos',
         'nav.partners': 'Para Consultorias',
         'nav.contact': 'Fale sobre seu projeto',
@@ -32,6 +33,7 @@ const translations = {
         'nav.primary': 'Navegación principal',
         'nav.ai': 'IA en Producción',
         'nav.integration': 'Integración Empresarial',
+        'nav.tools': 'Herramientas',
         'nav.work': 'Casos',
         'nav.partners': 'Para Consultoras',
         'nav.contact': 'Hablemos de tu proyecto',
@@ -55,6 +57,9 @@ function pageName(path) {
 }
 
 function translateComponent(component) {
+    component.querySelectorAll('[data-i18n="nav.tools"]').forEach(link => {
+        link.href = '/tools/?lang=' + currentLanguage;
+    });
     const copy = translations[currentLanguage] || {};
     component.querySelectorAll('[data-i18n]').forEach(element => {
         const value = copy[element.dataset.i18n];

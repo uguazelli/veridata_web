@@ -32,7 +32,7 @@ This file documents the current repository state, architecture, conventions, and
     ```bash
     rg -n "sales\.css" en pt es
     ```
-  - Metadata / residual copy / link checks with `rg`, plus visual inspection over local HTTP at desktop (`>= 1100px`) and mobile (`<= 860px`, `<= 620px`) breakpoints.
+  - Metadata / residual copy / link checks with `rg`, plus visual inspection over local HTTP at desktop (`>= 1200px`) and mobile (`<= 860px`, `<= 620px`) breakpoints.
 
 ---
 
@@ -96,7 +96,7 @@ This file documents the current repository state, architecture, conventions, and
   - Redirects `/` to `./{en|pt|es}/index.html` when `window.enableLanguageRedirect = true` (falls back to `en`).
   - Holds `translations.pt` and `translations.es` for `data-i18n` and `data-i18n-label` attributes in `components/header.html` and `components/footer.html` (EN strings are inline defaults), including `footer.tagline` and `footer.book`.
   - `loadComponent()` fetches `header.html` and `footer.html` using `window.resRoot` (`'../'`), rewrites `[data-relative-src]` image paths, translates chrome, and initializes navigation.
-  - `setupNavigation()` marks `aria-current="page"` and `.active`, maps `integrationPages = ['odoo-integration', 'healthcare-integration']` to highlight `integrations.html`, rewrites `[data-language]` switcher links preserving page/query/hash, and drives `<dialog id="mobile-menu">` (desktop breakpoint `min-width: 1100px`).
+  - `setupNavigation()` marks `aria-current="page"` and `.active`, maps `integrationPages = ['odoo-integration', 'healthcare-integration']` to highlight `integrations.html`, rewrites `[data-language]` switcher links preserving page/query/hash, and drives `<dialog id="mobile-menu">` (desktop breakpoint `min-width: 1200px`).
   - Adds `.is-scrolled` sticky-header scroll state and runs an `IntersectionObserver`-based `[data-reveal]` scroll reveal (respecting `prefers-reduced-motion`).
 - `assets/js/contact-form.js`: Reads `?topic=` from query string (`ai`, `integration`, `partnership`) to preselect `#topic`, submits form JSON via `fetch(inquiry.action, { method: 'POST' })`, and displays localized `data-sending` / `data-success` / `data-error` text.
 - `assets/js/case-studies.js` runs a single sequence on entry, pauses offscreen and respects reduced motion. Version both case-specific CSS and JS together across all locales (currently `004a`).
@@ -124,12 +124,12 @@ This file documents the current repository state, architecture, conventions, and
 
 - **Header (`components/header.html`):**
   - Brand: `Veridata Pro` (`index.html`)
-  - Links: `Production AI` (`ai-deployment.html`) · `Enterprise Integration` (`integrations.html`) · `Case Studies` (`case-studies.html`) · `For Consulting Firms` (`consulting-partners.html`)
+  - Links: `Production AI` (`ai-deployment.html`) · `Enterprise Integration` (`integrations.html`) · `Case Studies` (`case-studies.html`) · `Tools` (`/tools/`) · `For Consulting Firms` (`consulting-partners.html`)
   - Controls: Language switcher (`EN | PT | ES`) · CTA (`Discuss your project` → `contact.html`)
 - **Footer (`components/footer.html`):**
   - Brand + LinkedIn (`linkedin.com/company/veridatapro`) + WhatsApp (`wa.me/5491170823016`)
   - Services: `Production AI`, `Enterprise Integration`
-  - Company: `For Consulting Firms`, `Case Studies`, `How We Work`, `About` (`leadership.html`), `Privacy Policy` (`privacy.html`)
+  - Company: `For Consulting Firms`, `Case Studies`, `Tools`, `How We Work`, `About` (`leadership.html`), `Privacy Policy` (`privacy.html`)
   - Legal/Contact: `© 2026 Veridata Pro`, `Registered in Wyoming, USA`, `hello@veridatapro.com`
 
 ### Existing Pages (12 per locale — 36 total)
@@ -159,6 +159,10 @@ This file documents the current repository state, architecture, conventions, and
   2. *Enterprise Integration & Automation* (`integrations.html`): MuleSoft, SAP CPI, and AWS API-led/event-driven integration, with secondary links to *Healthcare systems* (`healthcare-integration.html`) and *Odoo integration* (`odoo-integration.html`).
 - **Partner track:** *For Consulting Firms* (`consulting-partners.html`) — own a workstream end-to-end, embed alongside architects, or rescue a stalled MuleSoft, SAP CPI, or AWS rollout.
 
+### Integration tools (Spec 005)
+
+The standalone `/tools/` hub and four browser apps use `?lang=en|pt|es` via `tools/shared/language.js`. These pages have no build, backend or registration step. Keep files and calculator inputs local. Preserve the original XLSX and DOCX as public downloads. Compare changes to each score.js against the corresponding VeridataClientTools backend/tests/golden fixtures.
+
 ### Existing Case Studies (`case-studies.html`)
 
 1. **`#detailView-mulesoft-plasma`** — *Plasma donor registration connected to registry checks* (**featured on homepage**): MuleSoft 3-tier API-Led Connectivity (Salesforce Health Cloud, Mobile App, Oracle DMS, Data360 Identity Engine, Amazon SES) with PII-safe hashed identity resolution and real-time event-driven deferral auditing.
@@ -167,7 +171,7 @@ This file documents the current repository state, architecture, conventions, and
 
 ### Retired Routes (`_redirects`)
 
-`pricing` → `how-we-work`, `tools` → `integrations`, `ai-whatsapp-crm-assistant` → `ai-deployment`, `forward-deployed-engineering` → `ai-deployment#forward-deployed`, `odoo` → `odoo-integration` (all 301, with and without `.html`, across `/en/`, `/pt/`, `/es/`).
+`pricing` → `how-we-work`, `tools` → `/tools/?lang=<locale>`, `ai-whatsapp-crm-assistant` → `ai-deployment`, `forward-deployed-engineering` → `ai-deployment#forward-deployed`, `odoo` → `odoo-integration` (all 301, with and without `.html`, across `/en/`, `/pt/`, `/es/`).
 
 ---
 
