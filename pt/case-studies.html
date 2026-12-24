@@ -4,13 +4,29 @@
 <head>
     <meta charset="utf-8" />
     <meta content="width=device-width, initial-scale=1.0" name="viewport" />
-    <title>Projetos que entregamos | Veridata Pro</title>
-    <meta name="description" content="Veja o problema, o que entrou em produção e as decisões de engenharia de cada projeto.">
+    <title>Casos de Arquitetura | Veridata Pro</title>
+    <meta name="description" content="Arquiteturas reais de integração e sistemas AWS — integração MuleSoft orientada a APIs (API-led) em saúde, coordenação serverless de ERP e decisões de entrega.">
     <link rel="canonical" href="https://veridatapro.com/pt/case-studies">
     <link rel="alternate" hreflang="en" href="https://veridatapro.com/en/case-studies">
     <link rel="alternate" hreflang="pt-BR" href="https://veridatapro.com/pt/case-studies">
     <link rel="alternate" hreflang="es" href="https://veridatapro.com/es/case-studies">
     <link rel="alternate" hreflang="x-default" href="https://veridatapro.com/en/case-studies">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Veridata Pro">
+    <meta property="og:title" content="Casos de Arquitetura | Veridata Pro">
+    <meta property="og:description" content="Arquiteturas reais de integração e sistemas AWS — integração MuleSoft orientada a APIs (API-led) em saúde, coordenação serverless de ERP e decisões de entrega.">
+    <meta property="og:url" content="https://veridatapro.com/pt/case-studies">
+    <meta property="og:locale" content="pt_BR">
+    <meta property="og:locale:alternate" content="en_US">
+    <meta property="og:locale:alternate" content="es_ES">
+    <meta property="og:image" content="https://veridatapro.com/assets/images/og-veridata-pro.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Veridata Pro — Integração Corporativa e IA em Produção">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Casos de Arquitetura | Veridata Pro">
+    <meta name="twitter:description" content="Arquiteturas reais de integração e sistemas AWS — integração MuleSoft orientada a APIs (API-led) em saúde, coordenação serverless de ERP e decisões de entrega.">
+    <meta name="twitter:image" content="https://veridatapro.com/assets/images/og-veridata-pro.png">
 
     <link href="https://fonts.googleapis.com" rel="preconnect" />
     <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
@@ -26,19 +42,112 @@
     <main class="sales-main">
         <section class="sales-intro">
             <div class="sales-wrap">
-                <h1>Projetos que entregamos</h1>
+                <h1>Casos de Arquitetura</h1>
                 <p class="sales-lede">Veja o problema, o que entrou em produção e as decisões de engenharia de cada projeto.</p>
             </div>
         </section>
         <nav class="sales-wrap case-index" aria-label="Visão geral">
-            <a class="sales-link" href="#detailView-interior-logistics">Um ERP para uma equipe de logística</a>
-            <a class="sales-link" href="#detailView-chatwoot-crm">Cadastros de clientes sincronizados entre CRMs</a>
             <a class="sales-link" href="#detailView-mulesoft-plasma">Cadastro de doadores de plasma conectado aos registros clínicos</a>
+            <a class="sales-link" href="#detailView-interior-logistics">Coordenação serverless de ERP orientada a eventos na AWS</a>
+            <a class="sales-link" href="#detailView-chatwoot-crm">Cadastros de clientes sincronizados entre CRMs</a>
         </nav>
+        <section class="sales-section" id="detailView-mulesoft-plasma">
+            <div class="sales-wrap">
+                <h2>Cadastro de doadores de plasma conectado aos registros clínicos</h2>
+                <p>O projeto precisava identificar doadores entre sistemas clínicos. A arquitetura MuleSoft conectou o cadastro, a verificação de identidade e as atualizações de impedimentos, com controle de acesso a dados sensíveis.</p>
+                <details class="case-architecture">
+                    <summary>Veja a arquitetura e as decisões</summary>
+                    <div class="diagram-wrap whiteboard-bg" style="overflow-x: auto; display: flex; flex-direction: column; align-items: center;">
+                        <h3 style="font-size: 1.25rem; font-weight: 700; margin-bottom: 2rem; align-self: flex-start; color: var(--ink);">Esquema Arquitetural</h3>
+                        <div class="mermaid" style="width: 100%; max-width: 800px;">
+                          graph TD
+                              classDef orange fill:#fff,stroke:#ff9900,stroke-width:2px;
+                              classDef blue fill:#fff,stroke:#00a1e0,stroke-width:2px;
+                              classDef purple fill:#fff,stroke:#9933ff,stroke-width:2px;
+                              classDef red fill:#fff,stroke:#ff3366,stroke-width:2px;
+                              classDef green fill:#fff,stroke:#24b07c,stroke-width:2px;
+                              classDef grey fill:#fff,stroke:#7f8c8d,stroke-width:2px;
+
+                              subgraph Experience Layer
+                                  SFHC["<img src='https://img.icons8.com/color/48/salesforce.png' width='36' height='36'/><br/><b>Salesforce Health Cloud</b>"]
+                                  MobileApp["<img src='https://img.icons8.com/color/48/iphone.png' width='36' height='36'/><br/><b>Mobile App (DAPP)</b>"]
+                                  ExpAPI["<img src='https://img.icons8.com/color/48/flow-chart.png' width='36' height='36'/><br/><b>Donor Experience API</b>"]
+
+                                  SFHC --> ExpAPI
+                                  MobileApp --> ExpAPI
+                              end
+
+                              subgraph Process Layer
+                                  ProcAPI["<img src='https://img.icons8.com/color/48/flow-chart.png' width='36' height='36'/><br/><b>Donor Process API</b>"]
+                                  ExpAPI --> ProcAPI
+                              end
+
+                              subgraph System Layer
+                                  SFHCSys["<img src='https://img.icons8.com/color/48/flow-chart.png' width='36' height='36'/><br/><b>SFHC System API</b>"]
+                                  DMSSys["<img src='https://img.icons8.com/color/48/flow-chart.png' width='36' height='36'/><br/><b>DMS Database SAPI</b>"]
+                                  MobileSys["<img src='https://img.icons8.com/color/48/flow-chart.png' width='36' height='36'/><br/><b>Mobile System API</b>"]
+                                  EmailSys["<img src='https://img.icons8.com/color/48/flow-chart.png' width='36' height='36'/><br/><b>Email System API</b>"]
+
+                                  ProcAPI --> SFHCSys
+                                  ProcAPI --> DMSSys
+                                  ProcAPI --> MobileSys
+                                  ProcAPI --> EmailSys
+                              end
+
+                              subgraph Data & Identity Engines
+                                  SalesforceHC[(Salesforce HC DB)]
+                                  OracleDMS[(Oracle DB: Donor DMS)]
+                                  Data36["<img src='https://img.icons8.com/color/48/fingerprint.png' width='36' height='36'/><br/><b>Data360 Identity Engine</b>"]
+                                  AmazonSES["<img src='https://raw.githubusercontent.com/awslabs/aws-icons-for-plantuml/main/dist/BusinessApplications/SimpleEmailService.png' width='36' height='36'/><br/><b>Amazon SES</b>"]
+
+                                  SFHCSys --> SalesforceHC
+                                  DMSSys --> OracleDMS
+                                  OracleDMS --> Data36
+                                  EmailSys --> AmazonSES
+                              end
+
+                              %% Classes
+                              class SFHC,MobileApp,SalesforceHC blue;
+                              class ExpAPI,ProcAPI,SFHCSys,DMSSys,MobileSys,EmailSys orange;
+                              class OracleDMS,Data36 purple;
+                              class AmazonSES green;
+                        </div>
+                    </div>
+
+                    <!-- Tradeoffs Section (Miro Sticky Notes) -->
+                    <h3 class="section-title" style="margin-top: 4rem; margin-bottom: 1.5rem;">Dilemas Técnicos &amp; Soluções</h3>
+                    <div class="sticky-notes-container">
+                        <!-- Dilemma A -->
+                        <div class="sticky-note">
+                            <h4 class="sticky-note-title">Conformidade nos EUA &amp; Resolução de Identidade</h4>
+                            <p><strong>Dilema:</strong> A regulamentação nos EUA exige a validação rigorosa da identidade do doador contra registros médicos de inaptidão (deferral). Porém, leis de privacidade e políticas internas proíbem o armazenamento de números de previdência social (SSN) completos em aplicativos móveis.</p>
+                            <p><strong>Decisão:</strong> Desenvolvemos um fluxo de resolução de identidade usando o DMS System API e o motor Data360. A pesquisa combina Primeiro Nome, Último Nome, Data de Nascimento (DOB) e apenas os últimos 4 ou 5 dígitos do SSN (como hashes criptografados de via única).</p>
+                            <div class="sticky-note-solution"><strong>Solução:</strong> Garante 100% de conformidade com HIPAA, identificando duplicatas de forma precisa, sem trafegar ou persistir PIIs confidenciais.</div>
+                        </div>
+
+                        <!-- Dilemma B -->
+                        <div class="sticky-note">
+                            <h4 class="sticky-note-title">Arquitetura MuleSoft de 3 Camadas</h4>
+                            <p><strong>Dilema:</strong> Conectar diretamente o Salesforce Health Cloud, o aplicativo mobile e o banco Oracle DMS cria acoplamento excessivo, travando alterações de banco e dificultando a inclusão de novos canais.</p>
+                            <p><strong>Decisão:</strong> Adotamos o modelo de 3 camadas da MuleSoft: APIs de Experiência (dedicadas à interface do usuário), APIs de Processo (para orquestrar lógicas de negócio) e APIs de Sistema (adaptadores seguros de banco de dados).</p>
+                            <div class="sticky-note-solution"><strong>Solução:</strong> Backend totalmente desacoplado. Mudanças estruturais na tabela do banco Oracle podem ser feitas sob a dms-sys-api sem impactar o código do app móvel.</div>
+                        </div>
+
+                        <!-- Dilemma C -->
+                        <div class="sticky-note">
+                            <h4 class="sticky-note-title">Bloqueio Imediato de Campanhas por Eventos de Inaptidão</h4>
+                            <p><strong>Dilema:</strong> Se um doador é considerado inapto fisicamente em uma coleta (DMS DB), as mensagens promocionais e de agendamento devem parar no mesmo instante para evitar infrações de compliance. O uso de jobs em lote diários deixa uma janela de exposição crítica aberta.</p>
+                            <p><strong>Decisão:</strong> Implementamos um fluxo de eventos assíncronos (Event Listener). Quando um registro de inaptidão médica é inserido no Oracle DMS, um evento em fila é disparado instantaneamente, acionando a API de Processo para atualizar o Salesforce Health Cloud e Marketing Cloud de forma síncrona.</p>
+                            <div class="sticky-note-solution"><strong>Solução:</strong> Mensagens promocionais são suspensas em menos de 1 segundo após o bloqueio médico no centro físico, mitigando riscos legais.</div>
+                        </div>
+                    </div>
+                </details>
+            </div>
+        </section>
         <section class="sales-section" id="detailView-interior-logistics">
             <div class="sales-wrap">
-                <h2>Um ERP para uma equipe de logística</h2>
-                <p>A equipe precisava acompanhar clientes, fornecedores e entregas em um só lugar. O projeto entregou um ERP sob medida na AWS para coordenar essas etapas.</p>
+                <h2>Coordenação serverless de ERP orientada a eventos na AWS</h2>
+                <p>Operações com múltiplas partes precisavam de um único sistema para coordenar clientes, fornecedores e entregas. A arquitetura combinou API Gateway, Lambda, RDS Proxy, Aurora Serverless v2 e EventBridge/SQS para isolar permissões, gerenciar o pool de conexões e desacoplar cargas assíncronas.</p>
                 <details class="case-architecture">
                     <summary>Veja a arquitetura e as decisões</summary>
                     <div class="diagram-wrap whiteboard-bg" style="overflow-x: auto; display: flex; flex-direction: column; align-items: center;">
@@ -244,99 +353,6 @@
                             <p><strong>Dilema:</strong> Quando um operador converte manualmente um Lead em Contato no CRM, referências antigas de IDs na tabela do n8n causam erros de sincronização nas mensagens futuras.</p>
                             <p><strong>Decisão:</strong> Adicionamos um ramo de verificação que valida o estado do registro no CRM.</p>
                             <div class="sticky-note-solution"><strong>Solução:</strong> Se a referência estiver expirada, o n8n aciona a exclusão do mapeamento antigo automaticamente, reiniciando o fluxo de forma limpa.</div>
-                        </div>
-                    </div>
-                </details>
-            </div>
-        </section>
-        <section class="sales-section" id="detailView-mulesoft-plasma">
-            <div class="sales-wrap">
-                <h2>Cadastro de doadores de plasma conectado aos registros clínicos</h2>
-                <p>O projeto precisava identificar doadores entre sistemas clínicos. A arquitetura MuleSoft conectou o cadastro, a verificação de identidade e as atualizações de impedimentos, com controle de acesso a dados sensíveis.</p>
-                <details class="case-architecture">
-                    <summary>Veja a arquitetura e as decisões</summary>
-                    <div class="diagram-wrap whiteboard-bg" style="overflow-x: auto; display: flex; flex-direction: column; align-items: center;">
-                        <h3 style="font-size: 1.25rem; font-weight: 700; margin-bottom: 2rem; align-self: flex-start; color: var(--ink);">Esquema Arquitetural</h3>
-                        <div class="mermaid" style="width: 100%; max-width: 800px;">
-                          graph TD
-                              classDef orange fill:#fff,stroke:#ff9900,stroke-width:2px;
-                              classDef blue fill:#fff,stroke:#00a1e0,stroke-width:2px;
-                              classDef purple fill:#fff,stroke:#9933ff,stroke-width:2px;
-                              classDef red fill:#fff,stroke:#ff3366,stroke-width:2px;
-                              classDef green fill:#fff,stroke:#24b07c,stroke-width:2px;
-                              classDef grey fill:#fff,stroke:#7f8c8d,stroke-width:2px;
-
-                              subgraph Experience Layer
-                                  SFHC["<img src='https://img.icons8.com/color/48/salesforce.png' width='36' height='36'/><br/><b>Salesforce Health Cloud</b>"]
-                                  MobileApp["<img src='https://img.icons8.com/color/48/iphone.png' width='36' height='36'/><br/><b>Mobile App (DAPP)</b>"]
-                                  ExpAPI["<img src='https://img.icons8.com/color/48/flow-chart.png' width='36' height='36'/><br/><b>Donor Experience API</b>"]
-
-                                  SFHC --> ExpAPI
-                                  MobileApp --> ExpAPI
-                              end
-
-                              subgraph Process Layer
-                                  ProcAPI["<img src='https://img.icons8.com/color/48/flow-chart.png' width='36' height='36'/><br/><b>Donor Process API</b>"]
-                                  ExpAPI --> ProcAPI
-                              end
-
-                              subgraph System Layer
-                                  SFHCSys["<img src='https://img.icons8.com/color/48/flow-chart.png' width='36' height='36'/><br/><b>SFHC System API</b>"]
-                                  DMSSys["<img src='https://img.icons8.com/color/48/flow-chart.png' width='36' height='36'/><br/><b>DMS Database SAPI</b>"]
-                                  MobileSys["<img src='https://img.icons8.com/color/48/flow-chart.png' width='36' height='36'/><br/><b>Mobile System API</b>"]
-                                  EmailSys["<img src='https://img.icons8.com/color/48/flow-chart.png' width='36' height='36'/><br/><b>Email System API</b>"]
-
-                                  ProcAPI --> SFHCSys
-                                  ProcAPI --> DMSSys
-                                  ProcAPI --> MobileSys
-                                  ProcAPI --> EmailSys
-                              end
-
-                              subgraph Data & Identity Engines
-                                  SalesforceHC[(Salesforce HC DB)]
-                                  OracleDMS[(Oracle DB: Donor DMS)]
-                                  Data36["<img src='https://img.icons8.com/color/48/fingerprint.png' width='36' height='36'/><br/><b>Data360 Identity Engine</b>"]
-                                  AmazonSES["<img src='https://raw.githubusercontent.com/awslabs/aws-icons-for-plantuml/main/dist/BusinessApplications/SimpleEmailService.png' width='36' height='36'/><br/><b>Amazon SES</b>"]
-
-                                  SFHCSys --> SalesforceHC
-                                  DMSSys --> OracleDMS
-                                  OracleDMS --> Data36
-                                  EmailSys --> AmazonSES
-                              end
-
-                              %% Classes
-                              class SFHC,MobileApp,SalesforceHC blue;
-                              class ExpAPI,ProcAPI,SFHCSys,DMSSys,MobileSys,EmailSys orange;
-                              class OracleDMS,Data36 purple;
-                              class AmazonSES green;
-                        </div>
-                    </div>
-
-                    <!-- Tradeoffs Section (Miro Sticky Notes) -->
-                    <h3 class="section-title" style="margin-top: 4rem; margin-bottom: 1.5rem;">Dilemas Técnicos &amp; Soluções</h3>
-                    <div class="sticky-notes-container">
-                        <!-- Dilemma A -->
-                        <div class="sticky-note">
-                            <h4 class="sticky-note-title">Conformidade nos EUA &amp; Resolução de Identidade</h4>
-                            <p><strong>Dilema:</strong> A regulamentação nos EUA exige a validação rigorosa da identidade do doador contra registros médicos de inaptidão (deferral). Porém, leis de privacidade e políticas internas proíbem o armazenamento de números de previdência social (SSN) completos em aplicativos móveis.</p>
-                            <p><strong>Decisão:</strong> Desenvolvemos um fluxo de resolução de identidade usando o DMS System API e o motor Data360. A pesquisa combina Primeiro Nome, Último Nome, Data de Nascimento (DOB) e apenas os últimos 4 ou 5 dígitos do SSN (como hashes criptografados de via única).</p>
-                            <div class="sticky-note-solution"><strong>Solução:</strong> Garante 100% de conformidade com HIPAA, identificando duplicatas de forma precisa, sem trafegar ou persistir PIIs confidenciais.</div>
-                        </div>
-
-                        <!-- Dilemma B -->
-                        <div class="sticky-note">
-                            <h4 class="sticky-note-title">Arquitetura MuleSoft de 3 Camadas</h4>
-                            <p><strong>Dilema:</strong> Conectar diretamente o Salesforce Health Cloud, o aplicativo mobile e o banco Oracle DMS cria acoplamento excessivo, travando alterações de banco e dificultando a inclusão de novos canais.</p>
-                            <p><strong>Decisão:</strong> Adotamos o modelo de 3 camadas da MuleSoft: APIs de Experiência (dedicadas à interface do usuário), APIs de Processo (para orquestrar lógicas de negócio) e APIs de Sistema (adaptadores seguros de banco de dados).</p>
-                            <div class="sticky-note-solution"><strong>Solução:</strong> Backend totalmente desacoplado. Mudanças estruturais na tabela do banco Oracle podem ser feitas sob a dms-sys-api sem impactar o código do app móvel.</div>
-                        </div>
-
-                        <!-- Dilemma C -->
-                        <div class="sticky-note">
-                            <h4 class="sticky-note-title">Bloqueio Imediato de Campanhas por Eventos de Inaptidão</h4>
-                            <p><strong>Dilema:</strong> Se um doador é considerado inapto fisicamente em uma coleta (DMS DB), as mensagens promocionais e de agendamento devem parar no mesmo instante para evitar infrações de compliance. O uso de jobs em lote diários deixa uma janela de exposição crítica aberta.</p>
-                            <p><strong>Decisão:</strong> Implementamos um fluxo de eventos assíncronos (Event Listener). Quando um registro de inaptidão médica é inserido no Oracle DMS, um evento em fila é disparado instantaneamente, acionando a API de Processo para atualizar o Salesforce Health Cloud e Marketing Cloud de forma síncrona.</p>
-                            <div class="sticky-note-solution"><strong>Solução:</strong> Mensagens promocionais são suspensas em menos de 1 segundo após o bloqueio médico no centro físico, mitigando riscos legais.</div>
                         </div>
                     </div>
                 </details>

@@ -22,9 +22,9 @@ export async function onRequestPost(context) {
 
         const { name, email, company, message, lang, topic } = body;
         const topics = new Map([
-            ["ai", "AI Implementation for Business"],
-            ["integration", "Integration & Automation"],
-            ["partnership", "Consulting partnership"]
+            ["ai", "Production AI & Agent Workflows"],
+            ["integration", "Enterprise Integration & Automation"],
+            ["partnership", "Consulting firm partnership"]
         ]);
         const topicLabel = topics.get(topic);
         const subjectName = typeof name === "string" ? name.replace(/[\r\n]+/g, " ").trim() : "";

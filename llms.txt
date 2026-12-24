@@ -1,22 +1,25 @@
 # Veridata Pro
 
-Veridata Pro is an engineering consultancy founded by Ugo Guazelli. It works with small businesses and larger teams, and partners with consulting firms on client delivery.
+Veridata Pro is an engineering consultancy founded by Ugo Guazelli. It partners with consulting firms and mid-market/enterprise engineering leaders to deliver enterprise integration architecture and governed production AI workflows.
 
-## Services
+## Primary Services
 
-- AI Implementation for Business: Select a workflow, validate it with real inputs, and put it into daily use with human review and monitoring. Forward-Deployed Engineering is the delivery approach, with a senior engineer working directly with the client's team.
-- Integration & Automation: Connect business systems and automate handoffs, with a focus on MuleSoft, SAP CPI, and Odoo. Healthcare systems integration is a specialization within this service.
+- Production AI & Agent Workflows: Move high-value AI workflows into production with deterministic controls, human approvals, and audit trails—integrated directly into existing ERP, CRM, and cloud systems.
+- Enterprise Integration & Automation: Design, build, and remediate API-led integration architecture across MuleSoft, SAP CPI, and AWS—built for traceability, failure recovery, and clear operational ownership.
+
+## Specialized Integrations
+
+- Odoo Integration Architecture: https://veridatapro.com/en/odoo-integration — Clean external e-commerce, fulfillment, and finance integration layers for teams already running Odoo, without brittle core customizations.
+- Healthcare Systems Integration: https://veridatapro.com/en/healthcare-integration — API-led integration connecting clinical systems, labs, and registries with record matching, traceability, and explicit failure recovery.
 
 ## Pages
 
-- AI Implementation for Business: https://veridatapro.com/en/ai-deployment
-- Integration & Automation: https://veridatapro.com/en/integrations
-- Odoo integration: https://veridatapro.com/en/odoo
-- Healthcare systems integration: https://veridatapro.com/en/healthcare-integration
+- Production AI & Agent Workflows: https://veridatapro.com/en/ai-deployment
+- Enterprise Integration & Automation: https://veridatapro.com/en/integrations
 - For Consulting Firms: https://veridatapro.com/en/consulting-partners
 - Case Studies: https://veridatapro.com/en/case-studies
 - How We Work: https://veridatapro.com/en/how-we-work
-- About: https://veridatapro.com/en/leadership
+- Leadership: https://veridatapro.com/en/leadership
 - Contact: https://veridatapro.com/en/contact
 - Portuguese: https://veridatapro.com/pt/
 - Spanish: https://veridatapro.com/es/

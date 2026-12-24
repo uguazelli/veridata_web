@@ -10,8 +10,8 @@ if (window.enableLanguageRedirect) {
 const translations = {
     pt: {
         'nav.primary': 'Navegação principal',
-        'nav.ai': 'Implementação de IA',
-        'nav.integration': 'Integração e Automação',
+        'nav.ai': 'IA em Produção',
+        'nav.integration': 'Integração Corporativa',
         'nav.work': 'Casos',
         'nav.partners': 'Para Consultorias',
         'nav.contact': 'Fale sobre seu projeto',
@@ -28,8 +28,8 @@ const translations = {
     },
     es: {
         'nav.primary': 'Navegación principal',
-        'nav.ai': 'Implementación de IA',
-        'nav.integration': 'Integración y Automatización',
+        'nav.ai': 'IA en Producción',
+        'nav.integration': 'Integración Empresarial',
         'nav.work': 'Casos',
         'nav.partners': 'Para Consultoras',
         'nav.contact': 'Hablemos de tu proyecto',
@@ -64,7 +64,7 @@ function translateComponent(component) {
 
 function setupNavigation(component) {
     const page = pageName(window.location.pathname);
-    const integrationPages = ['odoo', 'healthcare-integration'];
+    const integrationPages = ['odoo-integration', 'healthcare-integration'];
     component.querySelectorAll('nav a[href$=".html"]').forEach(link => {
         const destination = pageName(link.getAttribute('href'));
         if (destination === page) link.setAttribute('aria-current', 'page');
